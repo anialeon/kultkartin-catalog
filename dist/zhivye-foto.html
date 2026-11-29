@@ -364,7 +364,9 @@ function row(g){
 const enc=s=>s.split('/').map(encodeURIComponent).join('/');
 function show(i){
   if(i<0||i>=flat.length)return;cur=i;const {g,p,kind}=flat[i];
-  const k=Math.min(innerWidth*(innerWidth>850?.62:.9)/p.w,innerHeight*(innerWidth>850?.82:.56)/p.h);
+  /* место под фото: на компьютере — колонка слева от подписи (сетка .lf-lb-in: max 1150, подпись 280 + зазор 30) */
+  const big=innerWidth>850,availW=big?Math.min(1150,innerWidth-48)-310:innerWidth-48;
+  const k=Math.min(availW/p.w,innerHeight*(big?.82:.56)/p.h);
   const W=Math.round(p.w*k),Hh=Math.round(p.h*k);
   $('lfImg').innerHTML=kind==='photo'&&p.b&&root.dataset.big?`<div class="pic" style="${pos(g,p)};width:${W}px;height:${Hh}px"><img src="${BASE}b/${p.b}" alt="" width="${W}" height="${Hh}"></div>`
     :`<div class="pic" style="${pos(g,p)};width:${W}px;height:${Hh}px"></div>`;
