@@ -301,7 +301,7 @@ html body .nav .icons svg circle[fill]{stroke:none}
 <a href="index.html#catalog">Каталог</a>
 <a href="index.html#why">Почему мы</a>
 <a href="index.html#youtube">Как выбрать картину</a>
-<a href="biblioteka.html">Библиотека</a>
+<a href="biblioteki.html">Библиотеки</a>
 <a href="#contacts">Контакты</a>
 </nav>
 <div class="icons">
@@ -330,7 +330,7 @@ background:var(--bg);color:var(--ink);font:300 17px/1.65 var(--sans);letter-spac
 .lf h1{font:500 clamp(36px,4.2vw,56px)/1.08 var(--serif);margin:0 0 14px;letter-spacing:0}
 .lf-hero p{max-width:56ch;font-size:17px;line-height:1.6;margin:0 auto;opacity:.92}
 /* поиск: маленькая строка, примеры и цвет рамы — в выпадающем фильтре */
-.lf-tools{display:grid;justify-items:start;gap:8px;padding:16px 0 0}  /* счётчик сверху, поиск с фильтром слева (Анна, 2026-11-29) */
+.lf-tools{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:14px 0 0}  /* счётчик по левому краю сетки, поиск по правому — одной строкой (Анна, 2026-11-29) */
 .lf-count{font-size:13px;color:var(--muted);margin:0}
 .lf-find{position:relative;display:flex;gap:6px;align-items:stretch}
 .lf-q{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;padding:0 12px;width:min(320px,62vw);transition:border-color .2s}
@@ -341,7 +341,7 @@ background:var(--bg);color:var(--ink);font:300 17px/1.65 var(--sans);letter-spac
 .lf-fbtn{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:0 12px;font:300 13px var(--sans);letter-spacing:.04em;cursor:pointer}
 .lf-fbtn[aria-expanded="true"],.lf-fbtn:hover{border-color:var(--ink)}
 .lf-fbtn b{font-weight:400;display:none;width:16px;height:16px;border-radius:50%;background:var(--ink);color:#fff;font-size:10px;line-height:16px;text-align:center}.lf-fbtn.on b{display:inline-block}
-.lf-drop{position:absolute;left:0;top:calc(100% + 6px);z-index:20;width:min(420px,calc(100vw - 36px));background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px rgba(60,40,30,.12);padding:18px;display:grid;gap:16px}
+.lf-drop{position:absolute;right:0;top:calc(100% + 6px);z-index:20;width:min(420px,calc(100vw - 36px));background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px rgba(60,40,30,.12);padding:18px;display:grid;gap:16px}
 .lf-drop[hidden]{display:none}
 .lf-lbl{font:300 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:block}
 .lf-hint{display:flex;flex-wrap:wrap;gap:6px}
@@ -359,7 +359,7 @@ background:var(--bg);color:var(--ink);font:300 17px/1.65 var(--sans);letter-spac
 .lf-themes a:hover,.lf-themes a.on{color:var(--ink)}.lf-themes a.on{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .lf-hide{display:none!important}
 /* тема, подтема, иллюстрация */
-.lf-theme{padding-top:clamp(28px,3vw,44px);scroll-margin-top:calc(var(--lf-top,0px) + 60px)}
+.lf-theme{padding-top:clamp(20px,2.4vw,34px);scroll-margin-top:calc(var(--lf-top,0px) + 60px)}
 .lf-theme>h2{font:500 clamp(26px,2.4vw,34px)/1.15 var(--serif);letter-spacing:0;margin:0;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .lf-theme>h2 sup{font:600 12px var(--sans);color:var(--muted);margin-left:6px;vertical-align:super}
 .lf-ser>h3{font:500 clamp(21px,1.8vw,24px)/1.2 var(--serif);letter-spacing:0;margin:22px 0 0}
@@ -388,11 +388,12 @@ background:var(--bg);color:var(--ink);font:300 17px/1.65 var(--sans);letter-spac
 }
 /* просмотр */
 .lf-lb{--cream:#f7eddd;--wine:#440512;--serif:'Cormorant Garamond',Georgia,serif;--sans:Manrope,Arial,sans-serif;position:fixed;inset:0;z-index:50;background:rgba(20,14,13,.94);display:flex;align-items:center;justify-content:center;padding:24px max(24px,env(safe-area-inset-right,0px)) 24px max(24px,env(safe-area-inset-left,0px))}
-.lf-lb[hidden]{display:none}
+.lf-lb[hidden]{display:none}.lf-lb [hidden]{display:none!important}
 .lf-lb-in{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:30px;max-width:1150px;width:100%;align-items:center;color:var(--cream);font-family:var(--sans)}
 .lf-lb .pic{margin:auto;background-color:transparent}
 .lf-lb h4{font:500 38px/1.05 var(--serif);margin:0 0 8px;color:var(--cream)}
-.lf-lb img{display:block;margin:auto;max-width:100%;object-fit:contain}
+.lf-lb img{display:block;margin:auto;max-width:100%;width:100%;height:100%;object-fit:contain}
+.lf-lb .pic.mini{background-color:#f3f0eb}.lf-lb .pic.mini img{mix-blend-mode:multiply}
 .lf-lb p{color:rgba(247,237,221,.75);font-size:15px;margin:0 0 22px}
 .lf-lb a.lf-btn{display:inline-block;background:var(--cream);color:var(--wine);padding:15px 22px;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
 .lf-lb a.lf-btn:hover{background:#fff}
@@ -472,8 +473,9 @@ function show(i){
   const big=innerWidth>850,availW=big?Math.min(1150,innerWidth-48)-310:innerWidth-48;
   const k=Math.min(availW/p.w,innerHeight*(big?.82:.56)/p.h);
   const W=Math.round(p.w*k),Hh=Math.round(p.h*k);
-  $('lfImg').innerHTML=kind==='photo'&&p.b&&root.dataset.big?`<div class="pic" style="${pos(g,p)};width:${W}px;height:${Hh}px"><img src="${BASE}b/${p.b}" alt="" width="${W}" height="${Hh}"></div>`
-    :`<div class="pic" style="${pos(g,p)};width:${W}px;height:${Hh}px"></div>`;
+  /* на сайте крупно — отдельные файлы: живое фото b/…, вариант в раме — исходник библиотеки «в раме» (1100 px), миниатюра — библиотека картин */
+  const src=!root.dataset.big?'':kind==='photo'?(p.b?BASE+'b/'+p.b:''):kind==='var'?'/assets/ramy/'+encodeURIComponent(p.id)+'.webp':'/assets/lib/'+encodeURIComponent(p.id)+'.webp';
+  $('lfImg').innerHTML=`<div class="pic${kind==='mini'?' mini':''}" style="${pos(g,p)};width:${W}px;height:${Hh}px">${src?`<img src="${src}" alt="" width="${W}" height="${Hh}">`:''}</div>`;
   $('lfT').textContent=kind==='photo'?'№ '+g.n:kind==='mini'?'Арт. '+p.id:p.id;
   $('lfP').textContent=kind==='var'?`${p.cm} см · рама ${p.r}${p.rc?' ('+p.rc+')':''} · паспарту ${p.pp}`:`${g.s} · ${g.t}`;
   /* оригиналы — в папке ААня на Диске Анны (2026-11-29): «тел общие» → ААня/тел общие/…, iCloud → ААня/Живые фото iCloud/… */
