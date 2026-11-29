@@ -19,6 +19,9 @@ FONTS_CACHE = os.path.join(HERE, 'fonts-ru')
 COM, RU = 'https://kultkartin.com', 'https://kultkartin.ru'
 MAX = 'https://max.ru/u/f9LHodD0cOJloE29Q-VzMJYECs3BGioSGMVeFyr-atLdFYsCHGdBmR42H_4'  # московский менеджер (из контактов сайта)
 PHONE_RU = '+7 900 096 97 93'
+# Блок «Как картины живут в интерьере»: на .ru ролик с Rutube вместо YouTube (в РФ YouTube не открывается) — Анна, 2026-11-29
+RUTUBE_ID = '265c517f74a04ecd6f98a19eac5575b8'  # «Настенный декор в интерьере», канал rutube.ru/channel/39701628
+YT_ID = 'NbssoDwMlf4'
 EMAIL = 'zakaz@kultkartin.ru'
 
 # Реквизиты продавца для России — прислать Женя (список вопросов у Анны, 2026-11-25)
@@ -69,6 +72,8 @@ CSS = ('<style>.ru-cookie{position:fixed;z-index:60;left:16px;right:16px;bottom:
        '.ru-cookie[hidden]{display:none}.ru-cookie p{margin:0}.ru-cookie a{color:#440512;text-decoration:underline}'
        '.ru-cookie button{flex:none;border:0;background:#440512;color:#fff;padding:10px 18px;font:600 14px Manrope,Arial,sans-serif;cursor:pointer}'
        '.foot-ru{margin:0 0 10px;font-size:13px;line-height:1.6;color:inherit;opacity:.85}.foot-ru a{text-decoration:underline}'
+       '.youtube .video{aspect-ratio:9/16!important;width:min(100%,380px)!important;justify-self:center;margin:0 auto!important}'
+       '.youtube .video img{object-fit:cover}'
        '@media(max-width:640px){.ru-cookie{flex-direction:column;align-items:stretch}}</style>')
 
 
@@ -122,6 +127,8 @@ def ru_html(html, path):
     for a, b in TEXT:
         html = html.replace(a, b)
     html = WA_URL.sub(MAX, html)
+    html = html.replace(f'https://www.youtube.com/watch?v={YT_ID}', f'https://rutube.ru/video/{RUTUBE_ID}/')
+    html = html.replace(f'https://i.ytimg.com/vi/{YT_ID}/maxresdefault.jpg', '/assets/img/rutube-poster.jpg')
     html = html.replace('>kultkartin.com</a>', '>kultkartin.ru</a>')
     html = local_fonts(html, '/assets/')
     html = re.sub(r'<head([^>]*)>', lambda m: m.group(0) + head_extra(path), html, count=1)
@@ -184,6 +191,7 @@ def main():
                 s = ru_html(s, path)
             elif f.endswith('.js'):
                 s = WA_WIDGET.sub('', s)
+                s = re.sub(r'https://www\.youtube-nocookie\.com/embed/' + YT_ID + r'\?[^"]*', f'https://rutube.ru/play/embed/{RUTUBE_ID}?autoplay=1', s)
                 s = WA_URL.sub(MAX, s)
             elif f == 'llms.txt':
                 s = re.sub(r'Instagram: \S+ · |Threads: \S+ · |Instagram/Facebook', '', s)
@@ -194,6 +202,11 @@ def main():
                     s = s.replace(a, b)
             open(p, 'w', encoding='utf-8').write(s)
     legal_pages()
+    poster = os.path.join(HERE, 'rutube-poster.jpg')
+    if not os.path.exists(poster):
+        meta = json.load(urllib.request.urlopen(urllib.request.Request(f'https://rutube.ru/api/video/{RUTUBE_ID}/', headers={'User-Agent': 'Mozilla/5.0'}), timeout=60))
+        open(poster, 'wb').write(urllib.request.urlopen(meta['thumbnail_url'], timeout=60).read())
+    shutil.copy2(poster, os.path.join(OUT, 'assets', 'img', 'rutube-poster.jpg'))
     sm = os.path.join(OUT, 'sitemap.xml')
     s = open(sm).read()
     s = s.replace('</urlset>', ''.join(f'<url><loc>{RU}/{x}/</loc></url>' for x in ('usloviya', 'politika')) + '</urlset>')
