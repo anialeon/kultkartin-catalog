@@ -280,9 +280,10 @@ background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);padding-bott
 .lf-theme>h2{font:500 clamp(32px,4vw,52px)/1.02 var(--serif);margin:0;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .lf-theme>h2 sup{font:600 12px var(--sans);color:var(--muted);margin-left:6px;vertical-align:super}
 .lf-ser>h3{font:500 clamp(26px,2.6vw,36px)/1.05 var(--serif);margin:clamp(32px,4vw,52px) 0 6px}
-.lf-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:28px 0;border-bottom:1px solid var(--line)}
-.lf-meta b{display:block;font:500 28px/1.05 var(--serif)}
-.lf-meta span{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+.lf-row{padding:28px 0;border-bottom:1px solid var(--line)}  /* номер строкой сверху, картины и фото — на всю ширину (Анна, 2026-11-29) */
+.lf-meta{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.lf-meta b{font:500 28px/1.05 var(--serif)}
+.lf-meta span{font-size:14px;color:var(--muted)}
 .lf-art{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:18px}
 .lf-art figure{margin:0;width:136px;padding:10px;background:var(--card);border:1px solid var(--line);font-size:12px;line-height:1.35;color:var(--muted)}
 .lf-art figure b{display:block;color:var(--ink);font:500 16px/1.15 var(--serif);margin-top:8px;overflow-wrap:anywhere}
@@ -300,7 +301,7 @@ background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);padding-bott
 .lf-wrap,.lf-hero-in{width:100%;padding-left:18px;padding-right:18px}
 .lf-themes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
 .lf-themes a{font-size:19px}
-.lf-row{grid-template-columns:1fr;gap:12px;padding:22px 0}
+.lf-row{padding:22px 0}
 .lf-art figure{width:calc(50% - 7px);max-width:150px}.lf-cell{height:96px}
 }
 /* просмотр */
