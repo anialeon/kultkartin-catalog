@@ -242,6 +242,14 @@ background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans);max-width:13
 .lf-themes a{font:400 21px/1.2 var(--serif);color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .2s}
 .lf-themes a sup{font:500 10px var(--sans);margin-left:2px;vertical-align:super}
 .lf-themes a:hover,.lf-themes a.on{color:var(--ink)}.lf-themes a.on{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.lf-search{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:12px}
+.lf-search input{flex:1 1 320px;min-width:0;font:400 15px var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 0;outline:none}
+.lf-search input:focus{border-bottom-color:var(--wine)}.lf-search input::placeholder{color:var(--muted)}
+.lf-chips{display:flex;flex-wrap:wrap;gap:6px}
+.lf-chips button{font:500 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:none;border:1px solid var(--line);padding:7px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .2s,color .2s}
+.lf-chips button i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.lf-chips button.on,.lf-chips button:hover{background:var(--wine);color:var(--cream);border-color:var(--wine)}
+.lf-hide{display:none!important}
 .lf-count{font-size:13px;color:var(--muted);margin:18px 0 0}
 .lf-theme{margin:30px 0 10px;scroll-margin-top:calc(var(--lf-top,0px) + 70px)}
 .lf-theme>h2{position:sticky;top:calc(var(--lf-top,0px) + var(--lf-bar,64px));z-index:5;background:var(--bg);font:400 32px/1.1 var(--serif);margin:0;padding:10px 0 12px;border-bottom:1px solid var(--line)}
@@ -292,7 +300,7 @@ background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans);max-width:13
 <main class="lf wrap" id="lf" data-base="assets/live/">
 <h1>Живые фото</h1>
 <p class="lf-lead">Наши картины в рамах на примерках и в квартирах клиентов. Фото разложены по темам и подтемам, как в библиотеке картин, а внутри подтемы — по номеру иллюстрации. Над фото — сама картина и её варианты в раме.</p>
-<div class="lf-bar" id="lfBar"><nav class="lf-themes" id="lfThemes" aria-label="Темы"></nav></div>
+<div class="lf-bar" id="lfBar"><div class="lf-search"><input id="lfQ" type="search" placeholder="Поиск: № иллюстрации, артикул, тема, «рама 23», «золотая»…" aria-label="Поиск по живым фото" autocomplete="off"><div class="lf-chips" id="lfChips" aria-label="Цвет рамы"></div></div><nav class="lf-themes" id="lfThemes" aria-label="Темы"></nav></div>
 <p class="lf-count" id="lfCount"></p>
 <div id="lfList"><p class="lf-empty">Загружаю фото…</p></div>
 </main>
@@ -305,14 +313,26 @@ const slug=s=>'t'+[...s].map(c=>c.charCodeAt(0).toString(36)).join('');
 let groups=[],flat=[],cur=-1;
 const pos=(g,p)=>`background-image:url(${BASE}t/${encodeURIComponent(g.n)}.jpg);background-size:${g.W/p.w*100}% ${400/p.h*100}%;background-position:${g.W===p.w?0:p.x/(g.W-p.w)*100}% 0;aspect-ratio:${p.w}/${p.h}`;
 function tree(){const T=[];groups.forEach(g=>{let t=T.find(x=>x.t===g.t);if(!t)T.push(t={t:g.t,S:[]});let s=t.S.find(x=>x.s===g.s);if(!s)t.S.push(s={s:g.s,G:[]});s.G.push(g)});return T}
+const norm=s=>String(s||'').toLowerCase().replace(/ё/g,'е');
+const CH={'чёрная':'#1d1a19','тёмно-коричневая':'#3a2a22','коричневая':'#7a5236','медная':'#a8642a','золотая':'#c9a45a','светлое золото':'#d8c79c','серебряная':'#a9a9a6','белая':'#f4f1ea','зелёная':'#5d6a3c','синяя':'#2e5f73'};
+function hay(g){return norm([g.n,'№'+g.n,g.t,g.s,g.mini&&('арт '+g.mini.id),...g.variants.flatMap(v=>[v.id,'рама '+v.r,'рама'+v.r,v.rc,v.rc&&v.rc+' рама','паспарту '+v.pp,v.cm]),...g.products.map(p=>p.name),...g.photos.map(p=>p.rel.split('/').pop())].join(' '))}
+function filter(){
+  const q=norm($('lfQ').value).trim(),words=q.split(/\s+/).filter(Boolean);let ph=0,il=0;
+  document.querySelectorAll('.lf-row').forEach(r=>{const g=groups[+r.dataset.g],ok=!words.length||words.every(w=>g.hay.includes(w));r.classList.toggle('lf-hide',!ok);if(ok){il++;ph+=g.photos.length}});
+  document.querySelectorAll('.lf-ser,.lf-theme').forEach(x=>x.classList.toggle('lf-hide',!x.querySelector('.lf-row:not(.lf-hide)')));
+  $('lfCount').textContent=words.length?(il?`Найдено: ${ph} фото · ${il} иллюстраций`:'Ничего не нашлось. Попробуйте номер иллюстрации, артикул или цвет рамы.'):`${ph} фото · ${il} иллюстраций`;
+  document.querySelectorAll('#lfChips button').forEach(b=>b.classList.toggle('on',q.includes(norm(b.dataset.c))));
+}
 function render(){
+  groups.forEach((g,i)=>{g.hay=hay(g);g.i=i});
+  $('lfChips').innerHTML=Object.keys(CH).filter(c=>groups.some(g=>g.variants.some(v=>v.rc===c))).map(c=>`<button type="button" data-c="${c}"><i style="background:${CH[c]}"></i>${c}</button>`).join('');
   const T=tree();flat=[];
   $('lfThemes').innerHTML=T.map(t=>`<a href="#${slug(t.t)}">${esc(t.t)}<sup>${t.S.reduce((a,s)=>a+s.G.reduce((b,g)=>b+g.photos.length,0),0)}</sup></a>`).join('');
-  $('lfCount').textContent=`${groups.reduce((a,g)=>a+g.photos.length,0)} фото · ${groups.length} иллюстраций`;
   $('lfList').innerHTML=T.map(t=>`<section class="lf-theme" id="${slug(t.t)}"><h2>${esc(t.t)}<sup>${t.S.reduce((a,s)=>a+s.G.length,0)}</sup></h2>`+
     t.S.map(s=>`<div class="lf-ser"><h3>${esc(s.s)}</h3>`+s.G.map(row).join('')+'</div>').join('')+'</section>').join('');
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.cssText+=';'+e.target.dataset.bg;io.unobserve(e.target)}}),{rootMargin:'800px'});
   document.querySelectorAll('#lfList .pic').forEach(d=>io.observe(d));
+  filter();
 }
 const SZ=innerWidth<=850?96:118;  /* размер ячейки картины — как .lf-cell */
 function box(g,p,size){const k=Math.min(size/p.w,size/p.h);return `width:${Math.round(p.w*k)}px;height:${Math.round(p.h*k)}px`}
@@ -320,9 +340,9 @@ function tile(g,p,i,cls,fit){const st=pos(g,p);return `<div class="pic" data-i="
 function row(g){
   const add=(p,kind)=>{flat.push({g,p,kind});return flat.length-1};
   const art=(g.mini?`<figure><div class="lf-cell">${tile(g,g.mini,add(g.mini,'mini'),0,box(g,g.mini,SZ))}</div><b>Арт. ${esc(g.mini.id)}</b>библиотека</figure>`:'')+
-    g.variants.map(v=>`<figure><div class="lf-cell">${tile(g,v,add(v,'var'),0,box(g,v,SZ))}</div><b>${esc(v.id)}</b>${esc(v.cm)} см · рама ${esc(v.r)} · паспарту ${esc(v.pp)}</figure>`).join('')+
+    g.variants.map(v=>`<figure><div class="lf-cell">${tile(g,v,add(v,'var'),0,box(g,v,SZ))}</div><b>${esc(v.id)}</b>${esc(v.cm)} см · рама ${esc(v.r)}${v.rc?' ('+esc(v.rc)+')':''} · паспарту ${esc(v.pp)}</figure>`).join('')+
     (g.products.length?`<div class="lf-prod">На сайте: ${g.products.map(p=>`<a href="https://kultkartin.com/kartiny/${esc(p.id)}.html" target="_blank" rel="noopener">${esc(p.name)}</a>`).join('')}</div>`:'');
-  return `<article class="lf-row" id="i${esc(g.n)}"><div class="lf-meta"><b>№ ${esc(g.n)}</b><span>${g.photos.length} фото${g.variants.length?' · '+g.variants.length+' вар. в раме':''}</span></div><div>`+
+  return `<article class="lf-row" id="i${esc(g.n)}" data-g="${g.i}"><div class="lf-meta"><b>№ ${esc(g.n)}</b><span>${g.photos.length} фото${g.variants.length?' · '+g.variants.length+' вар. в раме':''}</span></div><div>`+
     (art?`<div class="lf-art">${art}</div>`:'')+`<div class="lf-photos">${g.photos.map(p=>`<figure class="lf-ph">${tile(g,p,add(p,'photo'))}</figure>`).join('')}</div></div></article>`;
 }
 const enc=s=>s.split('/').map(encodeURIComponent).join('/');
@@ -331,7 +351,7 @@ function show(i){
   const k=Math.min(innerWidth*(innerWidth>850?.62:.9)/p.w,innerHeight*(innerWidth>850?.82:.56)/p.h);
   $('lfImg').innerHTML=`<div class="pic" style="${pos(g,p)};width:${Math.round(p.w*k)}px;height:${Math.round(p.h*k)}px"></div>`;
   $('lfT').textContent=kind==='photo'?'№ '+g.n:kind==='mini'?'Арт. '+p.id:p.id;
-  $('lfP').textContent=kind==='var'?`${p.cm} см · рама ${p.r} · паспарту ${p.pp}`:`${g.s} · ${g.t}`;
+  $('lfP').textContent=kind==='var'?`${p.cm} см · рама ${p.r}${p.rc?' ('+p.rc+')':''} · паспарту ${p.pp}`:`${g.s} · ${g.t}`;
   /* оригиналы — в папке ААня на Диске Анны (2026-11-29): «тел общие» → ААня/тел общие/…, iCloud → ААня/Живые фото iCloud/… */
   const path=kind==='photo'?(p.ic?'Живые фото iCloud/'+p.ic:p.y?'тел общие/'+p.rel:''):'';
   $('lfDl').hidden=!path;$('lfDl2').hidden=!(kind==='photo'&&p.y);
@@ -342,6 +362,9 @@ function show(i){
 document.addEventListener('click',e=>{const p=e.target.closest('#lfList .pic');if(p){show(+p.dataset.i);return}
   if(e.target.closest('#lfX')||e.target.id==='lfLb'){$('lfLb').hidden=true;return}
   if(e.target.closest('#lfPrev'))show(cur-1);if(e.target.closest('#lfNext'))show(cur+1)});
+let qt;$('lfQ').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(filter,150)});
+document.addEventListener('click',e=>{const b=e.target.closest('#lfChips button');if(!b)return;const c=b.dataset.c,q=$('lfQ').value;
+  $('lfQ').value=norm(q).includes(norm(c))?q.replace(new RegExp(c.replace(/ё/g,'[её]'),'i'),'').replace(/\s+/g,' ').trim():c;filter()});
 document.addEventListener('keydown',e=>{if($('lfLb').hidden)return;if(e.key==='Escape')$('lfLb').hidden=true;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 /* подсветка темы в панели и высота липкой шапки сайта */
 const syncTop=()=>{const nav=document.querySelector('header.nav');root.style.setProperty('--lf-top',(nav&&getComputedStyle(nav).position!=='static'?nav.offsetHeight:0)+'px');root.style.setProperty('--lf-bar',$('lfBar').offsetHeight+'px')};
