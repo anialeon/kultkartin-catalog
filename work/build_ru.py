@@ -20,7 +20,7 @@ COM, RU = 'https://kultkartin.com', 'https://kultkartin.ru'
 MAX = 'https://max.ru/u/f9LHodD0cOJloE29Q-VzMJYECs3BGioSGMVeFyr-atLdFYsCHGdBmR42H_4'  # московский менеджер (из контактов сайта)
 PHONE_RU = '+7 900 096 97 93'
 # Блок «Как картины живут в интерьере»: на .ru ролик с Rutube вместо YouTube (в РФ YouTube не открывается) — Анна, 2026-11-29
-RUTUBE_ID = '265c517f74a04ecd6f98a19eac5575b8'  # «Настенный декор в интерьере», канал rutube.ru/channel/39701628
+RUTUBE_ID = '3a8ca1efc3a0024d93637a0bb1941887'  # «Как работает Культкартин», горизонтальный (вертикальный «Настенный декор» не подошёл, Анна 2026-11-29)
 YT_ID = 'NbssoDwMlf4'
 EMAIL = 'zakaz@kultkartin.ru'
 
@@ -72,8 +72,6 @@ CSS = ('<style>.ru-cookie{position:fixed;z-index:60;left:16px;right:16px;bottom:
        '.ru-cookie[hidden]{display:none}.ru-cookie p{margin:0}.ru-cookie a{color:#440512;text-decoration:underline}'
        '.ru-cookie button{flex:none;border:0;background:#440512;color:#fff;padding:10px 18px;font:600 14px Manrope,Arial,sans-serif;cursor:pointer}'
        '.foot-ru{margin:0 0 10px;font-size:13px;line-height:1.6;color:inherit;opacity:.85}.foot-ru a{text-decoration:underline}'
-       '.youtube .video{aspect-ratio:9/16!important;width:min(100%,380px)!important;justify-self:center;margin:0 auto!important}'
-       '.youtube .video img{object-fit:cover}'
        '@media(max-width:640px){.ru-cookie{flex-direction:column;align-items:stretch}}</style>')
 
 
