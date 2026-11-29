@@ -289,8 +289,8 @@ background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans);max-width:13
 .lf-lb h4{font:300 34px/1.05 var(--serif);margin:0 0 8px;color:var(--cream)}
 .lf-lb img{display:block;margin:auto;max-width:100%;object-fit:contain}
 .lf-lb p{color:rgba(247,237,221,.7);font-size:14px;margin:0 0 22px}
-.lf-lb a.btn{display:inline-block;border:1px solid rgba(247,237,221,.6);color:var(--cream);padding:13px 20px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
-.lf-lb a.btn:hover{background:var(--cream);color:var(--wine)}
+.lf-lb a.lf-btn{display:inline-block;border:1px solid rgba(247,237,221,.6);color:var(--cream);padding:13px 20px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.lf-lb a.lf-btn:hover{background:var(--cream);color:var(--wine)}
 .lf-lb a.alt{display:block;margin-top:12px;color:rgba(247,237,221,.6);font-size:12px}
 .lf-x{position:absolute;top:18px;right:18px;color:var(--cream);background:none;border:1px solid rgba(247,237,221,.5);width:44px;height:44px;font-size:22px;line-height:1;cursor:pointer;z-index:2}
 .lf-x:hover,.lf-nav button:hover{background:var(--cream);color:var(--wine)}
@@ -320,7 +320,7 @@ background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans);max-width:13
 <p class="lf-count" id="lfCount"></p>
 <div id="lfList"><p class="lf-empty">Загружаю фото…</p></div>
 </main>
-<div class="lf-lb" id="lfLb" hidden><button class="lf-x" id="lfX" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="lf-lb-in"><div id="lfImg"></div><div><h4 id="lfT"></h4><p id="lfP"></p><a class="btn" id="lfDl" target="_blank" rel="noopener">Открыть на Яндекс Диске</a><a class="alt" id="lfDl2" target="_blank" rel="noopener">публичная ссылка, если не вошли в Яндекс</a><div class="lf-nav"><button id="lfPrev" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="lfNext" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div></div>
+<div class="lf-lb" id="lfLb" hidden><button class="lf-x" id="lfX" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="lf-lb-in"><div id="lfImg"></div><div><h4 id="lfT"></h4><p id="lfP"></p><a class="lf-btn" id="lfDl" target="_blank" rel="noopener">Открыть на Яндекс Диске</a><a class="alt" id="lfDl2" target="_blank" rel="noopener">публичная ссылка, если не вошли в Яндекс</a><div class="lf-nav"><button id="lfPrev" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="lfNext" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div></div>
 <script>
 (()=>{
 const root=document.getElementById('lf'),BASE=root.dataset.base||'',$=id=>document.getElementById(id);
