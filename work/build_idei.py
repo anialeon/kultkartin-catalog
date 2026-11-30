@@ -224,7 +224,7 @@ ARTICLES += [{
         ('Можно ли заказать картину в другом размере?', 'Да. Любую работу из каталога можно сделать в другом размере, раме и с другим паспарту — менеджер подскажет варианты и цену.'),
         ('Можно ли подобрать картины под мой кабинет?', 'Да. Пришлите фото стены в WhatsApp — менеджер бесплатно подберёт работы, размеры и развеску и пришлёт коллаж с ценами.'),
     ],
-    'cta_title': 'Подберём картины для вашего кабинета', 'cta_bg': '../для-статей/kabinet/cta.jpg', 'cta_pos': '40%',
+    'cta_title': 'Подберём картины для вашего кабинета', 'cta_bg': '../для-статей/kabinet/cta.jpg', 'cta_pos': '40%', 'cta_posx': '72%',
 }]
 
 
@@ -552,7 +552,7 @@ def page(template, a, works):
     paras = lambda ps: ''.join(f'<p>{e(p)}</p>' for p in ps)
     faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(ans)}</p></details>' for q, ans in a['faq'])
     hpos = f' style="object-position:50% {a["hero_pos"]}"' if a.get('hero_pos') else ''
-    cpos = f' style="object-position:50% {a["cta_pos"]}"' if a.get('cta_pos') else ''
+    cpos = f' style="object-position:{a.get("cta_posx", "50%")} {a.get("cta_pos", "50%")}"' if a.get('cta_pos') or a.get('cta_posx') else ''
     main = (f'<main>'
             f'<section class="idea-hero"><img src="{hero}" alt="{e(a["h1"])}: {e(a["hero_alt"])}"{hpos} fetchpriority="high">'
             f'<div class="idea-hero-in"><div class="idea-crumbs"><a href="index.html">Главная</a> · Идеи для интерьера</div>'

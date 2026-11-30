@@ -13,3 +13,4 @@
 !work/build_ru.py
 !work/ru-page.html
 !work/rutube-poster.jpg
+dist/**/* [0-9].*
