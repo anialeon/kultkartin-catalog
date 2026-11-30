@@ -419,6 +419,13 @@ def main():
     open(index_path, 'w', encoding='utf-8').write(page)
 
     urls = [(SITE + '/', '1.0'), (SITE + '/autumn/', '0.9')] + [(product_url(w), '0.8') for w in works]  # /autumn/ — лукбук «Осень» 2026
+    # статьи «Идеи для интерьера»: в sitemap только опубликованные (без noindex), черновики build_idei.py помечает noindex
+    idei_dir = os.path.join(DIST, 'idei')
+    if os.path.isdir(idei_dir):
+        for slug in sorted(os.listdir(idei_dir)):
+            f = os.path.join(idei_dir, slug, 'index.html')
+            if os.path.isfile(f) and 'content="noindex"' not in open(f, encoding='utf-8').read():
+                urls.append((f'{SITE}/idei/{slug}/', '0.8'))
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sitemap += [f'<url><loc>{html.escape(u)}</loc><lastmod>{today}</lastmod><priority>{p}</priority></url>' for u, p in urls]
     sitemap.append('</urlset>')
