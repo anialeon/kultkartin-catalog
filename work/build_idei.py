@@ -196,7 +196,7 @@ ARTICLES += [{
     'h1': 'Картины для кабинета',
     'lead': 'Кабинет — место с характером: ретро-гонки, города Италии, архитектура и побережья. Разбираем, что повесить над рабочим столом и за спиной — для видеозвонков.',
     'hero': 's1-biblioteka/A2P1_02BA_4шт/3-расстановка.jpg', 'hero_alt': 'постеры городов Италии в кабинете с библиотекой',
-    'scheme_bg': ('../для-статей/kabinet/schemes.jpg', {'W': 1024, 'H': 1536, 'k': 3.9, 'cx': 590, 'top': 952, 'lift': 30, 'wdy': 14, 'w': 200, 'label': 'комод', 'vb': '0 330 1024 768'}),
+    'scheme_bg': ('../для-статей/kabinet/schemes.jpg', {'W': 1024, 'H': 1536, 'k': 3.3, 'cx': 556, 'top': 952, 'lift': 30, 'w': 240, 'label': 'комод', 'nofurn': True, 'hx': 610, 'fs': 0.6, 'over': '../для-статей/kabinet/schemes-over.png', 'vb': '60 380 904 678'}),
     'wa': 'Здравствуйте! Хочу подобрать картины для кабинета.', 'cta_short': 'Подобрать под мой кабинет',
     'schemes_title': 'Над рабочим столом: четыре схемы',
     'schemes_lead': 'Над рабочим столом нижний край рам — на 25–30 см выше столешницы, композиция — около двух третей его ширины. Стена за спиной видна на видеозвонках: там хорошо работает ряд или одна крупная работа.',
@@ -470,6 +470,8 @@ def scheme_photo(kind, img, g):
     def hdim(x1, x2, y, label, ly=None):
         out.append(f'<path d="M{x1:.0f} {y:.0f}H{x2:.0f}M{x1:.0f} {y - 8:.0f}v16M{x2:.0f} {y - 8:.0f}v16" stroke="{C}" stroke-width="1.3" fill="none"/>'
                    f'<text x="{(x1 + x2) / 2:.0f}" y="{(ly if ly is not None else y - 22):.0f}" {F}>{label}</text>')
+    if g.get('over_img'):  # предметы на мебели (лампа, вазы) поверх рам — как в жизни
+        out.append(f'<image href="{g["over_img"]}" x="0" y="0" width="{g["W"]}" height="{g["H"]}"/>')
     tops = min(y for x, y, w, h, t in fr)
     if kind == 'sides':
         for sx in g['stands']:
@@ -483,14 +485,18 @@ def scheme_photo(kind, img, g):
             out.append(f'<path d="M{gx:.0f} {tops - 22:.0f}H{b2:.0f}" stroke="{C}" stroke-width="1.3"/>')
             out.append(f'<text x="{(gx + b2) / 2:.0f}" y="{tops - 30:.0f}" font-family="Manrope,Arial,sans-serif" font-weight="400" font-size="28" fill="{T}" text-anchor="middle">{gap} см</text>')
     # высота над изголовьем
-    rx = (min(f[0] for f in fr) + 35 * k + 34) if kind == 'sides' else max(f[0] + f[2] for f in fr) + 34
+    rx = g['hx'] if g.get('hx') else (min(f[0] for f in fr) + 35 * k + 34) if kind == 'sides' else max(f[0] + f[2] for f in fr) + 34
     out.append(f'<path d="M{rx:.0f} {base:.0f}V{top:.0f}M{rx - 7:.0f} {base:.0f}h14M{rx - 7:.0f} {top:.0f}h14" stroke="{C}" stroke-width="1.3"/>'
                f'<text x="{rx + 14:.0f}" y="{(base + top) / 2 + 12:.0f}" font-family="Manrope,Arial,sans-serif" font-weight="400" font-size="28" fill="{T}">{lift} см</text>')
     # ширина мебели
-    hw = g['w'] * k / 2
-    wy = top - g.get('wdy', 14)
-    hdim(cx - hw, cx + hw, wy, f'{g["label"]} {g["w"]} см', wy - 16)
-    return f'<svg viewBox="{g["vb"]}" role="img" aria-label="Схема развески">{"".join(out)}</svg>'
+    if not g.get('nofurn'):
+        hw = g['w'] * k / 2
+        wy = top - g.get('wdy', 14)
+        hdim(cx - hw, cx + hw, wy, f'{g["label"]} {g["w"]} см', wy - 16)
+    svg = f'<svg viewBox="{g["vb"]}" role="img" aria-label="Схема развески">{"".join(out)}</svg>'
+    if g.get('fs'):  # узкий кадр: подписи и линии мельче, чтобы не спорили с предметами
+        svg = re.sub(r'(font-size|stroke-width)="([\d.]+)"', lambda m: f'{m.group(1)}="{float(m.group(2)) * g["fs"]:.1f}"', svg)
+    return svg
 
 
 # стиль по мотивам 12 Storeez (текст, теги, вопросы, кнопки), утвердила Анна 2026-11-25
@@ -515,6 +521,12 @@ def page(template, a, works):
                      f'<div class="idea-marquee"><div class="idea-marquee-track">{tiles}{tiles_dup}</div></div>'
                      '<div class="live-lb" hidden><img alt=""></div></section>')
     sbg = img_out(a['slug'], a['scheme_bg'][0], 'schemes.webp', (2000, 1500)) if a.get('scheme_bg') else None
+    if sbg and a['scheme_bg'][1].get('over'):
+        from PIL import Image
+        src = os.path.join(MOCK, a['scheme_bg'][1]['over']); im = Image.open(src).convert('RGBA'); im.thumbnail((2000, 1500))
+        name = 'schemes-over-' + hashlib.md5((src + str(int(os.path.getmtime(src)))).encode()).hexdigest()[:6] + '.webp'
+        im.save(os.path.join(DIST, 'idei', a['slug'], 'img', name), 'WEBP', quality=82)
+        a['scheme_bg'][1]['over_img'] = f'idei/{a["slug"]}/img/{name}'
     t = template.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="/">', 1)
     t = re.sub(r'<title>.*?</title>', f'<title>{e(a["title"])}</title>', t, count=1, flags=re.S)
     for attr, value in (('name="description"', a['desc']), ('property="og:title"', a['title']), ('property="og:description"', a['desc']),
