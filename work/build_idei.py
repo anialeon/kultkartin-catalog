@@ -568,7 +568,7 @@ def page(template, a, works):
     cpos = f' style="object-position:{a.get("cta_posx", "50%")} {a.get("cta_pos", "50%")}"' if a.get('cta_pos') or a.get('cta_posx') else ''
     main = (f'<main>'
             f'<section class="idea-hero"><img src="{hero}" alt="{e(a["h1"])}: {e(a["hero_alt"])}"{hpos} fetchpriority="high">'
-            f'<div class="idea-hero-in"><div class="idea-crumbs"><a href="index.html">Главная</a> · Идеи для интерьера</div>'
+            f'<div class="idea-hero-in"><div class="idea-crumbs"><a href="/">Главная</a> · Идеи для интерьера</div>'
             f'<h1>{e(a["h1"])}</h1><p>{e(a["lead"])}</p><div class="btns"><a class="btn-wa" href="#podborka">Смотреть подборку</a>'
             f'<a class="btn-line" href="{wa}" target="_blank" rel="noopener">{e(a["cta_short"])}</a></div></div></section>'
             + '<div class="idea-wrap">'
@@ -580,7 +580,7 @@ def page(template, a, works):
             + live_html
             + f'<section class="idea-pick" id="podborka"><div class="idea-pick-head"><div><div class="idea-kicker">Подборка</div><h2>{e(a["pick_title"])}</h2>'
             f'<p>{e(a["pick_sub"])}</p></div>'
-            f'<a href="index.html#catalog">Весь каталог&nbsp;→</a></div>'
+            f'<a href="/#catalog">Весь каталог&nbsp;→</a></div>'
             f'<div class="catalog" id="catalog"><div class="products" id="products">\n{b.catalog_cards(picked)}\n</div></div></section>'
             f'<section class="idea-faq"><div><div class="idea-kicker">Вопросы</div><h2>Частые вопросы</h2></div><div>{faq}</div></section></div>'
             f'<section class="idea-cta"><img src="{cta_bg}" alt=""{cpos} loading="lazy"><h2>{e(a["cta_title"])}</h2><p>Пришлите фото стены — менеджер бесплатно подберёт работы, размеры и развеску и пришлёт коллаж с ценами.</p>'

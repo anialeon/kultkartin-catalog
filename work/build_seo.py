@@ -373,7 +373,7 @@ def product_page(template, w):
     images = w['images'] or [w['img']]
     thumbs = ''.join(f'<button class="thumb{"" if i else " active"}" type="button" data-src="{e(src)}" aria-label="Фото {i + 1}"><img src="{e(src)}" alt=""></button>' for i, src in enumerate(images))
     fit = ' class="fit"' if w['material'] == 'Живопись' else ''
-    app = (f'<a class="back" href="index.html#catalog"><span>←</span>Вернуться в каталог</a><div class="product-layout"><div class="gallery"><div class="thumbs">{thumbs}</div><div class="main-image">'
+    app = (f'<a class="back" href="/#catalog"><span>←</span>Вернуться в каталог</a><div class="product-layout"><div class="gallery"><div class="thumbs">{thumbs}</div><div class="main-image">'
            f'<img{fit} src="{e(w["img"])}" alt="{e(w["alt"] or w["name"])}" fetchpriority="high"></div></div><div class="product-info"><h1>{e(w["name"])}</h1><p class="meta">{e(meta)}</p>'
            f'<p class="price">{price}</p><div class="product-details">' + (f'<p>{e(w["description"])}</p>' if w['description'] else '')
            + (f'<p>На фото: {e(w["photo"])}</p>' if w['photo'] else '')
