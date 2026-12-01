@@ -260,7 +260,7 @@ def replace_block(page, name, content):
     return pattern.sub(lambda m: m.group(1) + content + '\n' + m.group(2), page)
 
 
-def llms(works, sizes, faq):
+def llms(works, sizes, faq, idei=(), libs=()):
     lines = [
         '# КУЛЬТКАРТИН',
         '',
@@ -298,6 +298,16 @@ def llms(works, sizes, faq):
             kind = {'rect': 'прямоугольный', 'square': 'квадратный'}.get(s['format'], '')
             img = f', изображение {s["image"]} см' if s['image'] else ''
             lines.append(f'- {s["code"]}' + (f' ({kind}{img})' if kind or img else '') + (f' — {prices}' if prices else ''))
+        lines.append('')
+    if idei:
+        lines += ['## Идеи для интерьера', '', 'Статьи о том, какие картины выбрать для комнаты, какого размера и как повесить: готовые образы, схемы развески, живые фото и цены.', '']
+        lines += [f'- [{t}]({u}): {d}' for u, t, d in idei] + ['']
+    if libs:
+        lines += ['## Библиотеки', '', 'Каталоги для дизайнеров и покупателей: любую иллюстрацию можно заказать в раме нужного размера, назвав менеджеру артикул.', '']
+        for u, t, d, items in libs:
+            lines.append(f'- [{t}]({u}): {d}')
+            for t_, ss, n in items:
+                lines.append(f'  - {t_} ({n})' + (': ' + ', '.join(ss) if ss else ''))
         lines.append('')
     lines += ['## Каталог', '']
     for w in works:
@@ -408,6 +418,121 @@ def yml_feed(works, cur='RUR'):
     return '\n'.join(out)
 
 
+# --- Библиотеки: открыты для поиска и ИИ (Анна, 2026-12-01) ---
+LIB_PAGES = [
+    ('biblioteki.html', 'Библиотеки картин для дизайнеров и покупателей | КУЛЬТКАРТИН',
+     'Три каталога Культкартин: все иллюстрации по темам, готовые картины в раме с артикулами и живые фото работ в интерьерах клиентов.'),
+    ('biblioteka.html', 'Библиотека иллюстраций для печати в раме — 450+ работ по темам | КУЛЬТКАРТИН',
+     'Ботаника, птицы, орхидеи, ракушки, архитектура, военная форма и другие иллюстрации, которые Культкартин печатает и оформляет в раму на заказ в нужном размере. Назовите менеджеру артикул.'),
+    ('biblioteka-ramy.html', 'Картины в раме с паспарту: артикулы, размеры и цены | КУЛЬТКАРТИН',
+     'Готовые картины в раме Культкартин: серии по темам, размер, рама и паспарту зашифрованы в артикуле, цены в тенге и рублях. Астана и доставка по Казахстану и России.'),
+    ('zhivye-foto.html', 'Живые фото картин в интерьерах клиентов | КУЛЬТКАРТИН',
+     'Реальные фото картин Культкартин в рамах: примерки и квартиры клиентов. Посмотрите, как работа выглядит на стене, прежде чем заказать.'),
+]
+
+
+def lib_items(name):
+    """Темы и серии библиотеки для JSON-LD, noscript и llms.txt: [(тема, [серии], число работ)]."""
+    from collections import OrderedDict
+    rows = []
+    try:
+        if name == 'biblioteka.html':
+            t = open(os.path.join(DIST, name), encoding='utf-8').read()
+            i = t.index('const DATA=') + len('const DATA=')
+            rows = [(x['t'], x['s']) for x in json.JSONDecoder().raw_decode(t[i:])[0]]
+        elif name == 'biblioteka-ramy.html':
+            t = open(os.path.join(DIST, 'assets', 'ramy', 'data.js'), encoding='utf-8').read()
+            rows = [(x['t'], x['s']) for x in json.loads(t[t.index('=') + 1:].strip().rstrip(';'))]
+        elif name == 'zhivye-foto.html':
+            d = json.load(open(os.path.join(DIST, 'assets', 'live', 'data.json'), encoding='utf-8'))
+            rows = [(g['t'], g['s']) for g in d for _ in range(g['photos'] if isinstance(g['photos'], int) else len(g['photos']))]
+    except (OSError, ValueError, KeyError):
+        return []
+    themes = OrderedDict()
+    for t_, s_ in rows:
+        th = themes.setdefault(t_ or 'Разное', [0, OrderedDict()])
+        th[0] += 1
+        if s_:
+            th[1][s_] = 1
+    return [(t_, list(v[1]), v[0]) for t_, v in themes.items()]
+
+
+def lib_seo():
+    """Снимает noindex, ставит title/description/canonical, JSON-LD и текст для ботов без JS. Возвращает данные для llms.txt."""
+    out = []
+    for name, title, desc in LIB_PAGES:
+        path = os.path.join(DIST, name)
+        if not os.path.isfile(path):
+            continue
+        page = open(path, encoding='utf-8').read()
+        url = f'{SITE}/{name}'
+        items = lib_items(name)
+        page = re.sub(r'\s*<meta name="robots"[^>]*>', '', page, count=1)
+        page = re.sub(r'\s*<link rel="canonical"[^>]*>', '', page)
+        page = re.sub(r'\s*<meta name="description"[^>]*>', '', page)
+        page = re.sub(r'<title>.*?</title>', f'<title>{html.escape(title)}</title>', page, count=1, flags=re.S)
+        for prop, val in (('og:title', title), ('og:description', desc), ('og:url', url)):
+            if f'property="{prop}"' in page:
+                page = re.sub(rf'(<meta property="{prop}" content=")[^"]*', lambda m: m.group(1) + html.escape(val), page, count=1)
+            else:
+                page = page.replace('</title>', f'</title>\n<meta property="{prop}" content="{html.escape(val)}">', 1)
+        head_add = (f'<meta name="robots" content="index,follow,max-image-preview:large">\n'
+                    f'<meta name="description" content="{html.escape(desc)}">\n<link rel="canonical" href="{url}">')
+        page = page.replace('</title>', '</title>\n' + head_add, 1)
+        h1 = title.split(' | ')[0]
+        if name == 'biblioteki.html':
+            parts = [(t_, f'{SITE}/{n}') for n, t_, _ in LIB_PAGES[1:]]
+            ld_items = [{'@type': 'ListItem', 'position': i + 1, 'name': t_.split(' | ')[0], 'url': u} for i, (t_, u) in enumerate(parts)]
+        else:
+            ld_items = [{'@type': 'ListItem', 'position': i + 1, 'name': f'{t_}: ' + ', '.join(ss[:12]) if ss else t_}
+                        for i, (t_, ss, n) in enumerate(items)]
+        ld = {'@context': 'https://schema.org', '@graph': [
+            {'@type': 'CollectionPage', '@id': url + '#page', 'url': url, 'name': h1, 'description': desc, 'inLanguage': 'ru',
+             'isPartOf': {'@id': SITE + '/#website'}, 'publisher': {'@id': SITE + '/#store'},
+             'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(ld_items), 'itemListElement': ld_items}},
+            {'@type': 'BreadcrumbList', 'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'Главная', 'item': SITE + '/'}]
+                + ([{'@type': 'ListItem', 'position': 2, 'name': 'Библиотеки', 'item': SITE + '/biblioteki.html'}] if name != 'biblioteki.html' else [])
+                + [{'@type': 'ListItem', 'position': 3 if name != 'biblioteki.html' else 2, 'name': h1, 'item': url}]}]}
+        block = '<!-- seo:lib -->\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n<!-- /seo:lib -->'
+        page = re.sub(r'\s*<!-- seo:lib -->.*?<!-- /seo:lib -->', '', page, flags=re.S)
+        page = page.replace('</head>', block + '\n</head>', 1)
+        # текст для ботов без JavaScript
+        if name == 'biblioteki.html':
+            lis = ''.join(f'<li><a href="{n}">{html.escape(t_.split(" | ")[0])}</a> — {html.escape(d_)}</li>' for n, t_, d_ in LIB_PAGES[1:])
+        else:
+            lis = ''.join(f'<li>{html.escape(t_)} ({n})' + (': ' + html.escape(', '.join(ss)) if ss else '') + '</li>' for t_, ss, n in items)
+        ns = (f'<!-- seo:libtext --><noscript><section class="seo-text"><h2>{html.escape(h1)}</h2><p>{html.escape(desc)}</p>'
+              f'<ul>{lis}</ul><p>Заказ и подбор: WhatsApp <a href="https://wa.me/77071010814">+7 707 101 08 14</a> (Астана), '
+              f'+7 900 096 97 93 (Россия). <a href="{SITE}/">Каталог Культкартин</a> · <a href="{SITE}/biblioteki.html">Все библиотеки</a></p>'
+              f'</section></noscript><!-- /seo:libtext -->')
+        page = re.sub(r'<!-- seo:libtext -->.*?<!-- /seo:libtext -->\n?', '', page, flags=re.S)
+        k = page.rindex('</body>')
+        page = page[:k] + ns + '\n' + page[k:]
+        open(path, 'w', encoding='utf-8').write(page)
+        out.append((url, h1, desc, items))
+    return out
+
+
+def idei_pages():
+    """Статьи «Идеи для интерьера» без noindex: [(url, заголовок, описание)]."""
+    res = []
+    idei_dir = os.path.join(DIST, 'idei')
+    if os.path.isdir(idei_dir):
+        for slug in sorted(os.listdir(idei_dir)):
+            f = os.path.join(idei_dir, slug, 'index.html')
+            if not os.path.isfile(f):
+                continue
+            t = open(f, encoding='utf-8').read()
+            if 'content="noindex"' in t:
+                continue
+            title = re.search(r'<title>(.*?)</title>', t, re.S)
+            desc = re.search(r'<meta name="description" content="([^"]*)"', t)
+            res.append((f'{SITE}/idei/{slug}/', html.unescape(title.group(1).split(' | ')[0]) if title else slug,
+                        html.unescape(desc.group(1)) if desc else ''))
+    return res
+
+
 def main():
     works, sizes = load()
     today = datetime.date.today().isoformat()
@@ -419,13 +544,9 @@ def main():
     open(index_path, 'w', encoding='utf-8').write(page)
 
     urls = [(SITE + '/', '1.0'), (SITE + '/autumn/', '0.9')] + [(product_url(w), '0.8') for w in works]  # /autumn/ — лукбук «Осень» 2026
-    # статьи «Идеи для интерьера»: в sitemap только опубликованные (без noindex), черновики build_idei.py помечает noindex
-    idei_dir = os.path.join(DIST, 'idei')
-    if os.path.isdir(idei_dir):
-        for slug in sorted(os.listdir(idei_dir)):
-            f = os.path.join(idei_dir, slug, 'index.html')
-            if os.path.isfile(f) and 'content="noindex"' not in open(f, encoding='utf-8').read():
-                urls.append((f'{SITE}/idei/{slug}/', '0.8'))
+    idei = idei_pages()  # статьи «Идеи для интерьера» без noindex (черновики build_idei.py помечает noindex)
+    libs = lib_seo()
+    urls += [(u, '0.8') for u, _, _ in idei] + [(u, '0.7') for u, _, _, _ in libs]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sitemap += [f'<url><loc>{html.escape(u)}</loc><lastmod>{today}</lastmod><priority>{p}</priority></url>' for u, p in urls]
     sitemap.append('</urlset>')
@@ -439,7 +560,7 @@ def main():
     robots += [f'Sitemap: {SITE}/sitemap.xml', '']
     open(os.path.join(DIST, 'robots.txt'), 'w', encoding='utf-8').write('\n'.join(robots))
 
-    open(os.path.join(DIST, 'llms.txt'), 'w', encoding='utf-8').write(llms(works, sizes, faq))
+    open(os.path.join(DIST, 'llms.txt'), 'w', encoding='utf-8').write(llms(works, sizes, faq, idei, libs))
 
     # готовые страницы картин + список для ссылок на сайте (assets/pages.js)
     pages_dir = os.path.join(DIST, 'kartiny')
