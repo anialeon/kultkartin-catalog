@@ -305,7 +305,7 @@ html body .nav .icons svg circle[fill]{stroke:none}
 .nal-eyebrow{font:500 12px/1.3 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7a6d62;margin:0 0 14px}
 .nal h1{font:500 54px/1.02 'Cormorant Garamond',Georgia,serif;letter-spacing:-.01em;color:#161a17;margin:0 0 16px}
 .nal-lead{max-width:620px;font:300 17px/1.6 'Jost',sans-serif;color:#3f3833;margin:0}
-.nal-wall{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:56px 26px;align-items:stretch}
+.nal-wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:64px 36px;align-items:stretch}
 .nal-wall .nal-empty{grid-column:1/-1}
 .nal-tile{display:flex;flex-direction:column;width:100%;cursor:pointer;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}
 .nal-tile .pic{display:block;overflow:hidden;width:var(--pw,100%);max-width:100%}
@@ -376,7 +376,7 @@ async function load(){
     mat:get(row,'материал'),desc:get(row,'описание'),size:get(row,'габариты (авто)','размеры в продаже'),cmText:get(row,'размер, см','габарит, см','габариты (авто)'),stock:get(row,'остаток','в наличии, шт','количество'),
     show:get(row,'показывать на сайте'),avail:get(row,'в наличии')})).filter(w=>w.id&&w.name&&w.photos.length&&(w.show===''||yes(w.show))&&(w.avail===''||yes(w.avail)));
 }
-const ROWS=[5,4];
+const ROWS=[4,3];
 let mobPrev=null,io=null;
 function reveal(root){
   if(!('IntersectionObserver' in window)){root.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));return}
@@ -390,7 +390,7 @@ function render(){
   items.forEach((w,i)=>{
     let span,just,delay;
     if(mob){span=i%5===0?2:1;just='start';delay=(i%2)*.1}
-    else{const n=mid?(row%2?4:3):ROWS[row%2],cols=mid?12:20;span=cols/n;just=pos===0?'start':pos===n-1?'end':'center';delay=pos*.1;pos++;if(pos===n){pos=0;row++}}
+    else{const n=mid?(row%2?2:3):ROWS[row%2],cols=12;span=cols/n;just=pos===0?'start':pos===n-1?'end':'center';delay=pos*.1;pos++;if(pos===n){pos=0;row++}}
     const pill=w.stock?`<em class="nal-left">${esc(w.stock.length>40?'Есть остаток':w.stock)}</em>`:'';
     html+=`<button class="nal-tile rv j-${just}" type="button" data-id="${esc(w.id)}" data-cm="${cmOf(w)}" style="grid-column:span ${span};transition-delay:${delay}s"><span class="pic"><img src="${img(w.photos[0],700)}" alt="${esc(w.name)} — в наличии" loading="${i<10?'eager':'lazy'}"></span><span class="nal-cap"><span><b>${esc(w.name)}</b><small>КК-${esc(w.id)}${w.mat?' · '+esc(w.mat):''}</small>${pill}</span></span></button>`});
   wall.innerHTML=html;
@@ -400,7 +400,7 @@ function render(){
 // Масштаб: ширина работы на экране пропорциональна её настоящей ширине в см
 function cmOf(w){if(w.cm)return w.cm;const m=String(w.cmText||'').match(/(\d+(?:[.,]\d+)?)/);return m?parseFloat(m[1].replace(',','.')):60}
 function sizeTiles(){const wall=$('#nalWall'),tiles=[...wall.querySelectorAll('.nal-tile')];if(!tiles.length)return;
-  const max=Math.max(...tiles.map(t=>+t.dataset.cm)),W=wall.clientWidth,mob=innerWidth<=900,mid=innerWidth<=1080,gap=mob?14:26,per=mob?2:(mid?4:5),cell=(W-gap*(per-1))/per;
+  const max=Math.max(...tiles.map(t=>+t.dataset.cm)),W=wall.clientWidth,mob=innerWidth<=900,mid=innerWidth<=1080,gap=mob?14:36,per=mob?2:(mid?3:4),cell=(W-gap*(per-1))/per;
   tiles.forEach(t=>t.style.setProperty('--pw',Math.round(cell*(+t.dataset.cm)/max)+'px'))}
 addEventListener('resize',()=>{if(items.length&&(innerWidth<=900)+'|'+(innerWidth<=1080)!==mobPrev)render();else sizeTiles()});
 reveal(document);
