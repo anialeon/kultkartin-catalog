@@ -434,7 +434,7 @@ async function load(){
     mat:get(row,'материал'),desc:get(row,'описание'),size:get(row,'габариты (авто)','размеры в продаже'),cmText:get(row,'размер, см','габарит, см','габариты (авто)'),kzt:+get(row,'цена, ₸').replace(/\D/g,'')||0,rub:+get(row,'цена, ₽').replace(/\D/g,'')||0,oldKzt:+get(row,'старая цена, ₸').replace(/\D/g,'')||0,oldRub:+get(row,'старая цена, ₽').replace(/\D/g,'')||0,reason:get(row,'причина уценки'),defects:get(row,'фото уценки').split(/[\s,]+/).filter(Boolean),stock:get(row,'остаток','в наличии, шт','количество'),
     show:get(row,'показывать на сайте'),avail:get(row,'в наличии')})).filter(w=>w.id&&w.name&&w.photos.length&&(w.show===''||yes(w.show))&&(w.avail===''||yes(w.avail)));
 }
-const ROWS=[6,5];let FILTER='all';
+const ROWS=[6,5];let FILTER='all',kRef=0;
 let mobPrev=null,io=null;
 function reveal(root){
   if(!('IntersectionObserver' in window)){root.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));return}
@@ -458,7 +458,7 @@ function cmOf(w){if(w.cm)return w.cm;const m=String(w.cmText||'').match(/(\d+(?:
 function sizeTiles(){const wall=$('#nalWall'),rows=[...wall.querySelectorAll('.nal-row')];if(!rows.length)return;
   const W=wall.clientWidth,gap=innerWidth<=900?14:20;
   const fits=rows.map(r=>{const t=[...r.children];return (W-gap*(t.length-1))/t.reduce((a,x)=>a+(+x.dataset.cm),0)}).sort((a,b)=>a-b);
-  const k=fits[Math.floor(fits.length/2)];
+  let k=fits[Math.floor(fits.length/2)];if(FILTER==='all')kRef=k;else if(kRef)k=kRef;
   rows.forEach(r=>{const t=[...r.children],kr=Math.min(k,(W-gap*(t.length-1))/t.reduce((a,x)=>a+(+x.dataset.cm),0));
     t.forEach(x=>x.style.setProperty('--pw',Math.floor(kr*(+x.dataset.cm))+'px'))})}
 addEventListener('resize',()=>{if(items.length&&(innerWidth<=900)+'|'+(innerWidth<=1080)!==mobPrev)render();else sizeTiles()});
