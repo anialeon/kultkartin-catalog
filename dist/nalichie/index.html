@@ -315,6 +315,7 @@ html body .nav .icons svg circle[fill]{stroke:none}
 .nal-cap>span{min-width:0}
 .nal-cap b{display:block;font:500 20px/1.1 'Cormorant Garamond',Georgia,serif;color:#161a17;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nal-cap small{display:block;font:400 11px/1.4 'Jost',sans-serif;letter-spacing:.1em;color:#7a6d62;margin-top:4px}
+.nal-left{display:block;font:500 11px/1.4 'Jost',sans-serif;letter-spacing:.06em;color:#440512;font-style:normal;margin-top:5px}
 .nal-pill{flex:none;font:500 10.5px/1 'Jost',sans-serif;letter-spacing:.05em;color:#440512;border:1px solid rgba(68,5,18,.35);padding:5px 7px;white-space:nowrap}
 .nal-empty{font:300 16px 'Jost',sans-serif;color:#5b4f45}
 .nal-note{margin-top:clamp(48px,6vw,80px);font:300 16px/1.6 'Jost',sans-serif;color:#3f3833}
@@ -386,8 +387,8 @@ function render(){
     let span,just,delay;
     if(mob){span=i%5===0?2:1;just='start';delay=(i%2)*.1}
     else{const n=mid?(row%2?4:3):ROWS[row%2],cols=mid?12:20;span=cols/n;just=pos===0?'start':pos===n-1?'end':'center';delay=pos*.1;pos++;if(pos===n){pos=0;row++}}
-    const pill=w.stock?`<span class="nal-pill">${esc(w.stock.length>22?'Есть остаток':w.stock)}</span>`:'';
-    html+=`<button class="nal-tile rv" type="button" data-id="${esc(w.id)}" style="grid-column:span ${span};justify-self:${just};transition-delay:${delay}s"><span class="pic"><img src="${img(w.photos[0],700)}" alt="${esc(w.name)} — в наличии" loading="${i<10?'eager':'lazy'}"></span><span class="nal-cap"><span><b>${esc(w.name)}</b><small>КК-${esc(w.id)}${w.mat?' · '+esc(w.mat):''}</small></span>${pill}</span></button>`});
+    const pill=w.stock?`<em class="nal-left">${esc(w.stock.length>40?'Есть остаток':w.stock)}</em>`:'';
+    html+=`<button class="nal-tile rv" type="button" data-id="${esc(w.id)}" style="grid-column:span ${span};justify-self:${just};transition-delay:${delay}s"><span class="pic"><img src="${img(w.photos[0],700)}" alt="${esc(w.name)} — в наличии" loading="${i<10?'eager':'lazy'}"></span><span class="nal-cap"><span><b>${esc(w.name)}</b><small>КК-${esc(w.id)}${w.mat?' · '+esc(w.mat):''}</small>${pill}</span></span></button>`});
   wall.innerHTML=html;
   wall.querySelectorAll('.nal-tile img').forEach(im=>{const set=()=>{if(im.naturalWidth)im.closest('.nal-tile').style.setProperty('--r',(im.naturalWidth/im.naturalHeight).toFixed(3))};im.complete?set():im.addEventListener('load',set,{once:true})});
   reveal(document);
