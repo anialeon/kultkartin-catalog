@@ -383,7 +383,7 @@ function open(id,push){
   $('#nalAsk').href=`https://wa.me/${WA}?text=${encodeURIComponent(`Здравствуйте! Интересует работа из наличия «${cur.name}» (КК-${cur.id}). ${link}`)}`;
   favBtn();$('#nalCopied').hidden=true;
   $('#nalModal').hidden=false;document.body.style.overflow='hidden';$('#nalTrack').scrollLeft=0;
-  if(push!==false)history.replaceState(null,'',`?id=${cur.id}`);
+  if(push!==false)history.replaceState(null,'',`${location.pathname}?id=${cur.id}`);
   if(window.ym)try{ym(113787938,'reachGoal','nal_open',{rabota:cur.name})}catch(e){}
 }
 function close(){$('#nalModal').hidden=true;document.body.style.overflow='';history.replaceState(null,'',location.pathname)}
