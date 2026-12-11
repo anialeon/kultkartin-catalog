@@ -305,13 +305,14 @@ html body .nav .icons svg circle[fill]{stroke:none}
 .nal-eyebrow{font:500 12px/1.3 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7a6d62;margin:0 0 14px}
 .nal h1{font:500 54px/1.02 'Cormorant Garamond',Georgia,serif;letter-spacing:-.01em;color:#161a17;margin:0 0 16px}
 .nal-lead{max-width:620px;font:300 17px/1.6 'Jost',sans-serif;color:#3f3833;margin:0}
-.nal-wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:64px 36px;align-items:stretch}
+.nal-wall{display:flex;flex-direction:column;gap:clamp(36px,4vw,56px)}
+.nal-row{display:flex;justify-content:space-between;align-items:stretch;gap:24px}
 .nal-wall .nal-empty{grid-column:1/-1}
-.nal-tile{display:flex;flex-direction:column;width:100%;cursor:pointer;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}
-.nal-tile .pic{display:block;overflow:hidden;width:var(--pw,100%);max-width:100%}
+.nal-tile{display:flex;flex-direction:column;flex:none;width:var(--pw,auto);cursor:pointer;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}
+.nal-tile .pic{display:block;overflow:hidden;width:100%}
 .nal-tile .pic{margin-top:auto}
 .nal-tile.j-center .pic,.nal-tile.j-center .nal-cap{margin-left:auto;margin-right:auto}.nal-tile.j-end .pic,.nal-tile.j-end .nal-cap{margin-left:auto}
-.nal-tile .nal-cap{width:max(var(--pw,100%),170px);max-width:100%;min-height:92px}
+.nal-tile .nal-cap{width:100%;min-height:92px}
 .nal-tile img{display:block;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
 .nal-tile:hover img,.nal-tile:focus-visible img{transform:scale(1.04)}
 .nal-tile:focus-visible{outline:2px solid #440512;outline-offset:6px}
@@ -326,8 +327,7 @@ html body .nav .icons svg circle[fill]{stroke:none}
 .nal-note a{color:#440512}
 .rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s cubic-bezier(.25,.1,.25,1),transform 1.2s cubic-bezier(.16,1,.3,1)}
 .rv.in{opacity:1;transform:none}
-@media(max-width:1080px){.nal-wall{grid-template-columns:repeat(12,minmax(0,1fr))}}
-@media(max-width:900px){.nal-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px}.nal h1{font-size:40px}.nal-cap{flex-direction:column;gap:6px}}
+@media(max-width:900px){.nal-row{gap:14px}.nal h1{font-size:40px}.nal-cap{flex-direction:column;gap:6px}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.nal-tile img{transition:none}}
 .nal-modal{position:fixed;inset:0;z-index:200;background:rgba(30,22,16,.62);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
 .nal-modal[hidden]{display:none!important}
@@ -386,22 +386,21 @@ function reveal(root){
 function render(){
   const wall=$('#nalWall'),mob=innerWidth<=900,mid=innerWidth<=1080;mobPrev=mob+'|'+mid;
   if(!items.length){wall.innerHTML='<p class="nal-empty">Сейчас обновляем наличие. Напишите менеджеру — пришлём актуальные фото.</p>';return}
-  let row=0,pos=0,html='';
-  items.forEach((w,i)=>{
-    let span,just,delay;
-    if(mob){span=i%5===0?2:1;just='start';delay=(i%2)*.1}
-    else{const n=mid?(row%2?2:3):ROWS[row%2],cols=12;span=cols/n;just=pos===0?'start':pos===n-1?'end':'center';delay=pos*.1;pos++;if(pos===n){pos=0;row++}}
+  const rows=[];let i=0,r=0;
+  while(i<items.length){const n=mob?2:(mid?(r%2?2:3):ROWS[r%2]);rows.push(items.slice(i,i+n));i+=n;r++}
+  wall.innerHTML=rows.map(row=>`<div class="nal-row">${row.map((w,p)=>{
     const pill=w.stock?`<em class="nal-left">${esc(w.stock.length>40?'Есть остаток':w.stock)}</em>`:'';
-    html+=`<button class="nal-tile rv j-${just}" type="button" data-id="${esc(w.id)}" data-cm="${cmOf(w)}" style="grid-column:span ${span};transition-delay:${delay}s"><span class="pic"><img src="${img(w.photos[0],700)}" alt="${esc(w.name)} — в наличии" loading="${i<10?'eager':'lazy'}"></span><span class="nal-cap"><span><b>${esc(w.name)}</b><small>КК-${esc(w.id)}${w.mat?' · '+esc(w.mat):''}</small>${pill}</span></span></button>`});
-  wall.innerHTML=html;
-  wall.querySelectorAll('.nal-tile img').forEach(im=>{const set=()=>{if(im.naturalWidth)im.closest('.nal-tile').style.setProperty('--r',(im.naturalWidth/im.naturalHeight).toFixed(3))};im.complete?set():im.addEventListener('load',set,{once:true})});
+    return `<button class="nal-tile rv" type="button" data-id="${esc(w.id)}" data-cm="${cmOf(w)}" style="transition-delay:${p*.1}s"><span class="pic"><img src="${img(w.photos[0],900)}" alt="${esc(w.name)} — в наличии" loading="lazy"></span><span class="nal-cap"><span><b>${esc(w.name)}</b><small>КК-${esc(w.id)}${w.mat?' · '+esc(w.mat):''}</small>${pill}</span></span></button>`}).join('')}</div>`).join('');
   sizeTiles();reveal(document);
 }
-// Масштаб: ширина работы на экране пропорциональна её настоящей ширине в см
+// Масштаб: ширина работы пропорциональна её настоящей ширине в см. Общий масштаб — по медиане рядов; ряд, который не влезает, уменьшается.
 function cmOf(w){if(w.cm)return w.cm;const m=String(w.cmText||'').match(/(\d+(?:[.,]\d+)?)/);return m?parseFloat(m[1].replace(',','.')):60}
-function sizeTiles(){const wall=$('#nalWall'),tiles=[...wall.querySelectorAll('.nal-tile')];if(!tiles.length)return;
-  const max=Math.max(...tiles.map(t=>+t.dataset.cm)),W=wall.clientWidth,mob=innerWidth<=900,mid=innerWidth<=1080,gap=mob?14:36,per=mob?2:(mid?3:4),cell=(W-gap*(per-1))/per;
-  tiles.forEach(t=>t.style.setProperty('--pw',Math.round(cell*(+t.dataset.cm)/max)+'px'))}
+function sizeTiles(){const wall=$('#nalWall'),rows=[...wall.querySelectorAll('.nal-row')];if(!rows.length)return;
+  const W=wall.clientWidth,gap=innerWidth<=900?14:24;
+  const fits=rows.map(r=>{const t=[...r.children];return (W-gap*(t.length-1))/t.reduce((a,x)=>a+(+x.dataset.cm),0)}).sort((a,b)=>a-b);
+  const k=fits[Math.floor(fits.length/2)];
+  rows.forEach(r=>{const t=[...r.children],kr=Math.min(k,(W-gap*(t.length-1))/t.reduce((a,x)=>a+(+x.dataset.cm),0));
+    t.forEach(x=>x.style.setProperty('--pw',Math.floor(kr*(+x.dataset.cm))+'px'))})}
 addEventListener('resize',()=>{if(items.length&&(innerWidth<=900)+'|'+(innerWidth<=1080)!==mobPrev)render();else sizeTiles()});
 reveal(document);
 function favBtn(){const on=getFav().map(String).includes(String(cur.id));$('#nalFav').textContent=on?'В избранном':'В избранное'}
