@@ -298,22 +298,27 @@ html body .nav .icons svg circle[fill]{stroke:none}
 </div>
 </div>
 <style id="nal-css">
-.nal{background:#d9d1c6;padding:clamp(36px,6vw,80px) max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px))}
-.nal-head{max-width:1180px;margin:0 auto 36px}
+.nal{background:#fff;padding:clamp(36px,6vw,80px) max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px))}
+.nal-head{max-width:1480px;margin:0 auto 36px}
 .nal-eyebrow{font:500 12px/1.3 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#6b5d52;margin:0 0 12px}
 .nal h1{font:400 clamp(44px,6vw,84px)/1 'Cormorant Garamond',Georgia,serif;margin:0 0 18px;color:#2e2a27}
 .nal-lead{max-width:620px;font:300 17px/1.6 'Jost',sans-serif;color:#3f3833;margin:0}
-.nal-wall{max-width:1180px;margin:0 auto;columns:3 300px;column-gap:clamp(18px,3vw,44px)}
-.nal-tile{break-inside:avoid;margin:0 0 clamp(26px,4vw,52px);display:block;cursor:pointer;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}
-.nal-tile .pic{display:block;overflow:hidden;box-shadow:0 18px 30px -16px rgba(40,28,18,.45);background:#cfc6ba}
+.nal-wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 26px;align-items:end;max-width:1480px;margin:0 auto;padding-top:20px}
+.nal-wall .nal-empty{grid-column:1/-1}
+.nal-wall .nal-tile:nth-child(3n+2){justify-self:center}.nal-wall .nal-tile:nth-child(3n){justify-self:end}
+@media(max-width:1080px){.nal-wall{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:900px){.nal-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px}}
+.nal-tile{display:block;width:min(100%,calc(64vh * var(--r,.78)));cursor:pointer;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}
+.nal-tile .pic{display:block;overflow:hidden;background:#f1ece4}
 .nal-tile img{display:block;width:100%;height:auto;transition:transform .6s ease}
 .nal-tile:hover img,.nal-tile:focus-visible img{transform:scale(1.03)}
 .nal-tile:focus-visible{outline:2px solid #440512;outline-offset:6px}
-.nal-cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:12px}
-.nal-cap b{font:400 21px/1.2 'Cormorant Garamond',Georgia,serif;color:#2e2a27}
+.nal-cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:14px}
+.nal-cap small{display:block;font:400 11px/1.4 'Jost',sans-serif;letter-spacing:.1em;color:#7a6d62;margin-top:4px}
+.nal-cap b{display:block;font:500 22px/1.1 'Cormorant Garamond',Georgia,serif;color:#2e2a27}
 .nal-pill{flex:none;font:500 11px/1 'Jost',sans-serif;letter-spacing:.06em;color:#440512;border:1px solid rgba(68,5,18,.35);padding:6px 9px;white-space:nowrap}
 .nal-empty{font:300 16px 'Jost',sans-serif;color:#5b4f45}
-.nal-note{max-width:1180px;margin:20px auto 0;font:300 16px/1.6 'Jost',sans-serif;color:#3f3833}
+.nal-note{max-width:1480px;margin:20px auto 0;font:300 16px/1.6 'Jost',sans-serif;color:#3f3833}
 .nal-note a{color:#440512}
 .nal-modal{position:fixed;inset:0;z-index:200;background:rgba(30,22,16,.62);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
 .nal-modal[hidden]{display:none!important}
@@ -361,14 +366,17 @@ async function load(){
     mat:get(row,'материал'),desc:get(row,'описание'),size:get(row,'габариты (авто)','размеры в продаже'),stock:get(row,'остаток','в наличии, шт','количество'),
     show:get(row,'показывать на сайте'),avail:get(row,'в наличии')})).filter(w=>w.id&&w.name&&w.photos.length&&(w.show===''||yes(w.show))&&(w.avail===''||yes(w.avail)));
 }
-const VAR=[100,84,94,78,90,86,100,80];
+const SPANS=[5,4,3,3,3,3,3,4,4,4,6,3,3];
+let mobPrev=null;
 function render(){
-  const wall=$('#nalWall');
+  const wall=$('#nalWall'),mob=innerWidth<=900;mobPrev=mob;
   if(!items.length){wall.innerHTML='<p class="nal-empty">Сейчас обновляем наличие. Напишите менеджеру — пришлём актуальные фото.</p>';return}
-  wall.innerHTML=items.map((w,i)=>{const v=VAR[i%VAR.length],side=i%3===1?'auto':(i%3===2?'0 0 0 auto':'0');
+  wall.innerHTML=items.map((w,i)=>{const span=mob?(i%5===0?2:1):SPANS[i%SPANS.length];
     const pill=w.stock?`<span class="nal-pill">${esc(w.stock.length>22?'Есть остаток':w.stock)}</span>`:'';
-    return `<button class="nal-tile" type="button" data-id="${esc(w.id)}" style="width:${v}%;margin-left:${v<100?(i%2?'auto':'0'):'0'}"><span class="pic"><img src="${img(w.photos[0],700)}" alt="${esc(w.name)} — в наличии" loading="${i<6?'eager':'lazy'}"></span><span class="nal-cap"><b>${nb(esc(w.name))}</b>${pill}</span></button>`}).join('');
+    return `<button class="nal-tile" type="button" data-id="${esc(w.id)}" style="grid-column:span ${span}"><span class="pic"><img src="${img(w.photos[0],900)}" alt="${esc(w.name)} — в наличии" loading="${i<6?'eager':'lazy'}"></span><span class="nal-cap"><span><b>${nb(esc(w.name))}</b><small>КК-${esc(w.id)}${w.mat?' · '+esc(w.mat):''}</small></span>${pill}</span></button>`}).join('');
+  wall.querySelectorAll('.nal-tile img').forEach(im=>{const set=()=>{if(im.naturalWidth)im.closest('.nal-tile').style.setProperty('--r',(im.naturalWidth/im.naturalHeight).toFixed(3))};im.complete?set():im.addEventListener('load',set,{once:true})});
 }
+addEventListener('resize',()=>{if(items.length&&(innerWidth<=900)!==mobPrev)render()});
 function favBtn(){const on=getFav().map(String).includes(String(cur.id));$('#nalFav').textContent=on?'В избранном':'В избранное'}
 function open(id,push){
   cur=items.find(w=>String(w.id)===String(id));if(!cur)return;
