@@ -141,8 +141,12 @@ html body .nav a,html body .nav-links a{font:300 13px 'Jost',sans-serif;letter-s
 /* первый экран: подпись и заголовок по центру внизу, как баннеры 12 Storeez */
 html body .idea-hero{min-height:min(78vh,720px);background:#d9d2c8}
 html body .idea-hero::after{background:linear-gradient(180deg,transparent 45%,rgba(30,20,15,.45))}
-html body .idea-hero>img{object-position:0 50%}
-body .idea-hero p{margin-bottom:0}
+html body .idea-hero>img{object-position:100% 45%!important}
+body .idea-hero::after{background:linear-gradient(90deg,rgba(24,12,22,.45) 0%,rgba(24,12,22,.3) 45%,rgba(24,12,22,.08) 75%)!important}
+body .idea-hero-in{width:min(1120px,calc(100% - 40px))!important;max-width:none!important;margin:0 auto!important;padding-left:0!important;padding-right:0!important;text-align:left!important}
+body .idea-hero h1{margin:0 0 14px!important}
+body .idea-hero p{margin:0!important;max-width:30em!important}
+@media(max-width:900px){body .idea-hero::after{background:rgba(24,12,22,.58)!important}}
 body .idea-hero-in{text-align:center;max-width:760px;padding-bottom:44px}
 html body .idea-crumbs{font:300 11px 'Jost',sans-serif;letter-spacing:.14em;margin-bottom:14px}
 html body .idea-crumbs a{color:inherit}
@@ -263,7 +267,7 @@ html body .nav .icons svg circle[fill]{stroke:none}
 </div>
 </div>
 </header>
-<section class="idea-hero"><img src="/assets/img/nalichie-hero-dark.webp" alt="Ботаническая графика в деревянной раме на тёмной стене" fetchpriority="high"><div class="idea-hero-in"><div class="idea-crumbs"><a href="/">Главная</a> · Шоурум в&nbsp;Астане</div><h1>В&nbsp;наличии</h1><p>Картины, которые уже есть у&nbsp;нас и&nbsp;готовы к&nbsp;отправке. Нажмите на&nbsp;работу, чтобы посмотреть все фото, остаток и&nbsp;написать менеджеру.</p></div></section>
+<section class="idea-hero"><img src="/assets/img/nalichie-hero-stol.webp" alt="Абстрактная картина над рабочим столом на фиолетовой стене" fetchpriority="high"><div class="idea-hero-in"><div class="idea-crumbs"><a href="/">Главная</a> · Шоурум в&nbsp;Астане</div><h1>В&nbsp;наличии</h1><p>Картины, которые уже есть у&nbsp;нас и&nbsp;готовы к&nbsp;отправке. Нажмите на&nbsp;работу, чтобы посмотреть все фото, остаток и&nbsp;написать менеджеру.</p></div></section>
 <main class="nal">
 <section class="nal-cw" aria-label="Работы в наличии">
 <div class="nal-chips" id="nalChips" hidden></div>
