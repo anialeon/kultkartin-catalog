@@ -1292,7 +1292,8 @@
 :root{--t12:#4f3e35;--t12m:#8c7d73;--b12:#f3f0eb;--l12:#e7e2db;--wall:#efebe5}
 html body.home{background:#fff;color:var(--t12);font:300 17px/1.65 'Jost',Arial,sans-serif;letter-spacing:.04em}
 html body.home :is(p,li,span,summary,.meta,.price,.lead){font-weight:300}
-html body.home :is(p,.lead,.c-intro p){font-family:'Jost',Arial,sans-serif;color:var(--t12)}
+html body.home :is(p,.lead){font-family:'Jost',Arial,sans-serif}
+html body.home :is(.catalog,.rooms,.why,.ideas,.faq) :is(p,.lead){color:var(--t12)}
 /* шапка */
 html body.home .nav{background:#fff;border-bottom:1px solid var(--l12);box-shadow:none}
 html body.home .nav-links :is(a,span){font:300 13px 'Jost',sans-serif!important;letter-spacing:.05em!important;text-transform:none!important;color:var(--t12)}
@@ -1303,8 +1304,8 @@ html body.home .currency-switch button{border-radius:0}
 html body.home .currency-switch button.active{background:var(--t12)}
 /* заголовки секций — Cormorant 500, как на комнатах */
 html body.home :is(.title,.section-head,.youtube h2,.ideas h2,.faq .section-head,.rooms h2,.c-intro h2){font:500 clamp(34px,3.6vw,48px)/1.1 'Cormorant Garamond',serif!important;letter-spacing:0!important;color:var(--t12)}
-html body.home .youtube h2,html body.home .c-intro h2{color:#fff}
-html body.home :is(.eyebrow,.ap-eyebrow,.idea-kicker){font:300 11px 'Jost',sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--t12m)}
+html body.home :is(.eyebrow,.ap-eyebrow,.idea-kicker){font:300 11px 'Jost',sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase}
+html body.home :is(.catalog,.rooms,.why,.ideas,.faq) .eyebrow{color:var(--t12m)}
 html body.home :is(.lead,.ideas p,.faq .lead,.rooms p){font-size:17px!important;line-height:1.7!important;color:var(--t12)}
 /* фон секций: белый, «тихие» блоки — тёплый светлый */
 html body.home :is(.catalog,.rooms,.faq){background:#fff}
@@ -1376,6 +1377,16 @@ body[data-v=o] .fr-orig{display:block!important}
 .v2-sw button{border:0;background:none;padding:9px 12px;font:inherit;color:inherit;cursor:pointer;white-space:nowrap}
 .v2-sw button.on{background:var(--t12);color:#fff}
 @media(max-width:600px){.v2-sw{bottom:10px;left:10px;right:10px;translate:none;justify-content:space-between}.v2-sw b{display:none}.v2-sw button{padding:9px 8px;font-size:12px}}
+
+/* бордовые блоки: текст светлый, как было */
+html body.home :is(.autumn-promo,.youtube,.contact) :is(h2,h3,.c-phone){color:#fbf6ee!important}
+html body.home :is(.autumn-promo,.youtube,.contact) :is(p,.lead){color:rgba(247,237,221,.78)!important}
+html body.home :is(.autumn-promo,.youtube,.contact) :is(.eyebrow,.ap-eyebrow){color:#cdb3a0!important}
+html body.home .contact .foot a{color:#cdb3a0!important}
+/* все кнопки в одном стиле: Jost 400, 13px, разрядка, без капса и жирного */
+html body.home :is(.btn,.c-cta,.ap-btn,.insta-follow,.btn-wa,.btn-line){font:400 13px/1 'Jost',sans-serif!important;letter-spacing:.06em!important;text-transform:none!important;border-radius:0!important}
+html body.home .insta-follow{padding:15px 28px;border-color:var(--t12)!important;color:var(--t12)!important}
+html body.home .room-cap i{font:400 13px/1 'Jost',sans-serif!important;letter-spacing:.06em!important;font-style:normal}
 </style>
 </head>
 <body class="home">
@@ -2985,6 +2996,10 @@ const list=document.querySelector('#products');
 if(list)new MutationObserver(run).observe(list,{childList:true,subtree:true});
 run();
 })();
+// без висящих предлогов: неразрывный пробел после слов из 1–2 букв и «что/для/без/под/над/при/про»
+(()=>{const re=/(^|[\s(«"—])([а-яёА-ЯЁa-zA-Z]{1,2}|для|без|под|над|при|про|что|как|или|от|до)\s+(?=\S)/g;
+const fix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)?2:1});let n;while(n=w.nextNode()){const t=n.nodeValue,v=t.replace(re,(m,a,b)=>a+b+'\u00a0').replace(re,(m,a,b)=>a+b+'\u00a0');if(v!==t)n.nodeValue=v}};
+fix(document.body);const l=document.querySelector('#products');if(l)new MutationObserver(()=>fix(l)).observe(l,{childList:true,subtree:true})})();
 </script>
 </body>
 </html>
