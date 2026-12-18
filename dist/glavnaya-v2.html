@@ -1334,7 +1334,6 @@ html body.home .product-bars span.on{background:var(--t12)}
 html body.home :is(.reason-item,.reason-image,.video,.idea-grid img,.rooms img){border-radius:0!important}
 html body.home .reason-item h3{font:500 clamp(22px,2vw,28px)/1.2 'Cormorant Garamond',serif!important;letter-spacing:0!important;color:var(--t12)}
 html body.home .reason-item p{font-size:16px;color:var(--t12)}
-html body.home .reason-item.active,html body.home .reason-item:hover{border-color:var(--l12)!important;background:#fff!important}
 html body.home .accordion,html body.home .accordion details{border-color:var(--l12)}
 html body.home .accordion summary{font:300 17px/1.5 'Jost',sans-serif!important;letter-spacing:.04em}
 
@@ -1387,6 +1386,17 @@ html body.home .contact .foot a{color:#cdb3a0!important}
 html body.home :is(.btn,.c-cta,.ap-btn,.insta-follow,.btn-wa,.btn-line){font:400 13px/1 'Jost',sans-serif!important;letter-spacing:.06em!important;text-transform:none!important;border-radius:0!important}
 html body.home .insta-follow{padding:15px 28px;border-color:var(--t12)!important;color:var(--t12)!important}
 html body.home .room-cap i{font:400 13px/1 'Jost',sans-serif!important;letter-spacing:.06em!important;font-style:normal}
+/* «Почему нас выбирают»: пункты сменяются сами, бегущая линия показывает время */
+html body.home .reason-item{border:0!important;border-radius:0!important;background:none!important;padding-bottom:26px!important}
+html body.home .reason-item::before{content:"";position:absolute;left:34px;right:34px;bottom:0;height:1px;background:var(--l12)}
+html body.home .reason-item::after{content:"";position:absolute;left:34px;right:34px;bottom:0;height:1px;background:var(--t12);transform:scaleX(0);transform-origin:left}
+html body.home .reason-item:not(.active) :is(h3,p){opacity:.55;transition:opacity .3s}
+html body.home .why.play .reason-item.active::after{animation:rbar 7s linear forwards}
+html body.home .why.play .reason-list:hover .reason-item.active::after{animation-play-state:paused}
+html body.home .why:not(.play) .reason-item.active::after{transform:scaleX(1)}
+@keyframes rbar{to{transform:scaleX(1)}}
+@media(max-width:850px){html body.home .reason-item::before,html body.home .reason-item::after{left:18px;right:18px}}
+@media(prefers-reduced-motion:reduce){html body.home .why.play .reason-item.active::after{animation:none;transform:scaleX(1)}}
 </style>
 </head>
 <body class="home">
@@ -3000,6 +3010,11 @@ run();
 (()=>{const re=/(^|[\s(«"—])([а-яёА-ЯЁa-zA-Z]{1,2}|для|без|под|над|при|про|что|как|или|от|до)\s+(?=\S)/g;
 const fix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)?2:1});let n;while(n=w.nextNode()){const t=n.nodeValue,v=t.replace(re,(m,a,b)=>a+b+'\u00a0').replace(re,(m,a,b)=>a+b+'\u00a0');if(v!==t)n.nodeValue=v}};
 fix(document.body);const l=document.querySelector('#products');if(l)new MutationObserver(()=>fix(l)).observe(l,{childList:true,subtree:true})})();
+// «Почему нас выбирают»: автопереключение по линии-таймеру, пока блок на экране
+(()=>{const why=document.querySelector('.why'),list=why&&why.querySelector('.reason-list');if(!list||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const items=[...list.querySelectorAll('.reason-item')];if(!items.some(i=>i.classList.contains('active')))items[0].click();
+new IntersectionObserver(e=>why.classList.toggle('play',e[0].isIntersecting),{threshold:.35}).observe(why);
+list.addEventListener('animationend',e=>{if(e.animationName!=='rbar')return;const k=items.findIndex(i=>i.classList.contains('active'));items[(k+1)%items.length].click()})})();
 </script>
 </body>
 </html>
