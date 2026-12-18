@@ -1290,56 +1290,56 @@
 <style>
 /* ===== Прототип: главная в стиле страниц комнат ===== */
 :root{--t12:#4f3e35;--t12m:#8c7d73;--b12:#f3f0eb;--l12:#e7e2db;--wall:#efebe5}
-html body.home{background:#fff;color:var(--t12);font:300 17px/1.65 'Jost',Arial,sans-serif;letter-spacing:.04em}
-html body.home :is(p,li,span,summary,.meta,.price,.lead){font-weight:300}
-html body.home :is(p,.lead){font-family:'Jost',Arial,sans-serif}
-html body.home :is(.catalog,.rooms,.why,.ideas,.faq) :is(p,.lead){color:var(--t12)}
+html body.v2s{background:#fff;color:var(--t12);font:300 17px/1.65 'Jost',Arial,sans-serif;letter-spacing:.04em}
+html body.v2s :is(p,li,span,summary,.meta,.price,.lead){font-weight:300}
+html body.v2s :is(p,.lead){font-family:'Jost',Arial,sans-serif}
+html body.v2s :is(.catalog,.rooms,.why,.ideas,.faq) :is(p,.lead){color:var(--t12)}
 /* шапка */
-html body.home .nav{background:#fff;border-bottom:1px solid var(--l12);box-shadow:none}
-html body.home .nav-links :is(a,span){font:300 13px 'Jost',sans-serif!important;letter-spacing:.05em!important;text-transform:none!important;color:var(--t12)}
-@media(min-width:1280px){html body.home .nav-links a{font-size:15px!important;letter-spacing:.06em!important}}
-html body.home .nav .icons svg,html body.home .currency-switch svg{stroke-width:1!important}
-html body.home .currency-switch{border-radius:0;border-color:var(--l12)}
-html body.home .currency-switch button{border-radius:0}
-html body.home .currency-switch button.active{background:var(--t12)}
+html body.v2s .nav{background:#fff;border-bottom:1px solid var(--l12);box-shadow:none}
+html body.v2s .nav-links :is(a,span){font:300 13px 'Jost',sans-serif!important;letter-spacing:.05em!important;text-transform:none!important;color:var(--t12)}
+@media(min-width:1280px){html body.v2s .nav-links a{font-size:15px!important;letter-spacing:.06em!important}}
+html body.v2s .nav .icons svg,html body.v2s .currency-switch svg{stroke-width:1!important}
+html body.v2s .currency-switch{border-radius:0;border-color:var(--l12)}
+html body.v2s .currency-switch button{border-radius:0}
+html body.v2s .currency-switch button.active{background:var(--t12)}
 /* заголовки секций — Cormorant 500, как на комнатах */
-html body.home :is(.title,.section-head,.youtube h2,.ideas h2,.faq .section-head,.rooms h2,.c-intro h2){font:500 clamp(34px,3.6vw,48px)/1.1 'Cormorant Garamond',serif!important;letter-spacing:0!important;color:var(--t12)}
-html body.home :is(.eyebrow,.ap-eyebrow,.idea-kicker){font:300 11px 'Jost',sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase}
-html body.home :is(.catalog,.rooms,.why,.ideas,.faq) .eyebrow{color:var(--t12m)}
-html body.home :is(.lead,.ideas p,.faq .lead,.rooms p){font-size:17px!important;line-height:1.7!important;color:var(--t12)}
+html body.v2s :is(.title,.section-head,.youtube h2,.ideas h2,.faq .section-head,.rooms h2,.c-intro h2){font:500 clamp(34px,3.6vw,48px)/1.1 'Cormorant Garamond',serif!important;letter-spacing:0!important;color:var(--t12)}
+html body.v2s :is(.eyebrow,.ap-eyebrow,.idea-kicker){font:300 11px 'Jost',sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase}
+html body.v2s :is(.catalog,.rooms,.why,.ideas,.faq) .eyebrow{color:var(--t12m)}
+html body.v2s :is(.lead,.ideas p,.faq .lead,.rooms p){font-size:17px!important;line-height:1.7!important;color:var(--t12)}
 /* фон секций: белый, «тихие» блоки — тёплый светлый */
-html body.home :is(.catalog,.rooms,.faq){background:#fff}
-html body.home :is(.why,.ideas){background:var(--b12)}
-html body.home :is(.catalog,.rooms,.why,.ideas,.faq){padding-top:clamp(64px,8vw,112px)!important;padding-bottom:clamp(64px,8vw,112px)!important}
+html body.v2s :is(.catalog,.rooms,.faq){background:#fff}
+html body.v2s :is(.why,.ideas){background:var(--b12)}
+html body.v2s :is(.catalog,.rooms,.why,.ideas,.faq){padding-top:clamp(64px,8vw,112px)!important;padding-bottom:clamp(64px,8vw,112px)!important}
 /* кнопки: квадратные, без капса */
-html body.home :is(.btn,.c-cta,.ap-btn){border-radius:0!important;font:400 13px/1 'Jost',sans-serif!important;letter-spacing:.06em!important;text-transform:none!important;box-shadow:none}
-html body.home .c-cta{height:48px}
+html body.v2s :is(.btn,.c-cta,.ap-btn){border-radius:0!important;font:400 13px/1 'Jost',sans-serif!important;letter-spacing:.06em!important;text-transform:none!important;box-shadow:none}
+html body.v2s .c-cta{height:48px}
 /* вкладки каталога — тонкие текстовые, без карточек */
-html body.home .categories{display:flex!important;justify-content:center;gap:clamp(18px,3vw,40px)!important;margin:0 auto clamp(36px,4vw,56px)!important;border-bottom:1px solid var(--l12);max-width:1120px}
-html body.home .category{flex:0 0 auto!important;min-height:0!important;padding:0 0 14px!important;border:0!important;border-bottom:1px solid transparent!important;border-radius:0!important;background:none!important;box-shadow:none!important;margin-bottom:-1px}
-html body.home .category img{display:none}
-html body.home .category b{font:300 15px 'Jost',sans-serif!important;letter-spacing:.06em;color:var(--t12m)!important}
-html body.home .category.active{border-bottom-color:var(--t12)!important}
-html body.home .category.active b{color:var(--t12)!important}
+html body.v2s .categories{display:flex!important;justify-content:center;gap:clamp(18px,3vw,40px)!important;margin:0 auto clamp(36px,4vw,56px)!important;border-bottom:1px solid var(--l12);max-width:1120px}
+html body.v2s .category{flex:0 0 auto!important;min-height:0!important;padding:0 0 14px!important;border:0!important;border-bottom:1px solid transparent!important;border-radius:0!important;background:none!important;box-shadow:none!important;margin-bottom:-1px}
+html body.v2s .category img{display:none}
+html body.v2s .category b{font:300 15px 'Jost',sans-serif!important;letter-spacing:.06em;color:var(--t12m)!important}
+html body.v2s .category.active{border-bottom-color:var(--t12)!important}
+html body.v2s .category.active b{color:var(--t12)!important}
 /* подписи карточек — мелко, Jost */
-html body.home .product h3{font:300 15px/1.45 'Jost',sans-serif!important;letter-spacing:.04em;margin-top:16px!important;color:var(--t12)}
-html body.home .product .price{font:300 14px 'Jost',sans-serif!important;letter-spacing:.04em;color:var(--t12m)!important;margin-top:4px!important}
-html body.home .heart{border-radius:0;background:transparent;width:40px!important;height:40px!important;top:6px!important;right:6px!important;opacity:0;transition:opacity .2s}
-html body.home .product:hover .heart,html body.home .heart.on{opacity:1}
-@media(hover:none){html body.home .heart{opacity:1}}
-html body.home .heart svg{width:22px!important;height:22px!important;stroke-width:1.2!important}
-html body.home .product-bars span{background:rgba(79,62,53,.18);box-shadow:none;height:1px}
-html body.home .product-bars span.on{background:var(--t12)}
+html body.v2s .product h3{font:300 15px/1.45 'Jost',sans-serif!important;letter-spacing:.04em;margin-top:16px!important;color:var(--t12)}
+html body.v2s .product .price{font:300 14px 'Jost',sans-serif!important;letter-spacing:.04em;color:var(--t12m)!important;margin-top:4px!important}
+html body.v2s .heart{border-radius:0;background:transparent;width:40px!important;height:40px!important;top:6px!important;right:6px!important;opacity:0;transition:opacity .2s}
+html body.v2s .product:hover .heart,html body.v2s .heart.on{opacity:1}
+@media(hover:none){html body.v2s .heart{opacity:1}}
+html body.v2s .heart svg{width:22px!important;height:22px!important;stroke-width:1.2!important}
+html body.v2s .product-bars span{background:rgba(79,62,53,.18);box-shadow:none;height:1px}
+html body.v2s .product-bars span.on{background:var(--t12)}
 /* остальные блоки: острые углы, тонкие линии */
-html body.home :is(.reason-item,.reason-image,.video,.idea-grid img,.rooms img){border-radius:0!important}
-html body.home .reason-item h3{font:500 clamp(22px,2vw,28px)/1.2 'Cormorant Garamond',serif!important;letter-spacing:0!important;color:var(--t12)}
-html body.home .reason-item p{font-size:16px;color:var(--t12)}
-html body.home .accordion,html body.home .accordion details{border-color:var(--l12)}
-html body.home .accordion summary{font:300 17px/1.5 'Jost',sans-serif!important;letter-spacing:.04em}
+html body.v2s :is(.reason-item,.reason-image,.video,.idea-grid img,.rooms img){border-radius:0!important}
+html body.v2s .reason-item h3{font:500 clamp(22px,2vw,28px)/1.2 'Cormorant Garamond',serif!important;letter-spacing:0!important;color:var(--t12)}
+html body.v2s .reason-item p{font-size:16px;color:var(--t12)}
+html body.v2s .accordion,html body.v2s .accordion details{border-color:var(--l12)}
+html body.v2s .accordion summary{font:300 17px/1.5 'Jost',sans-serif!important;letter-spacing:.04em}
 
 /* ===== Карточки картин: рама без серой подложки ===== */
-html body.home .product-image{border-radius:0!important;aspect-ratio:1/1!important;background:var(--tile,#fff)!important;transition:background .3s}
-html body.home .product:hover img{transform:none!important}
+html body.v2s .product-image{border-radius:0!important;aspect-ratio:1/1!important;background:var(--tile,#fff)!important;transition:background .3s}
+html body.v2s .product:hover img{transform:none!important}
 .fr{position:relative;flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start}
 .product-image>.fr{position:absolute;inset:0}
 .fr-box{position:absolute;left:50%;top:var(--fy,50%);translate:-50% -50%;overflow:hidden;opacity:0;transition:opacity .35s,translate .5s cubic-bezier(.16,1,.3,1),box-shadow .5s}
@@ -1378,31 +1378,31 @@ body[data-v=o] .fr-orig{display:block!important}
 @media(max-width:600px){.v2-sw{bottom:10px;left:10px;right:10px;translate:none;justify-content:space-between}.v2-sw b{display:none}.v2-sw button{padding:9px 8px;font-size:12px}}
 
 /* бордовые блоки: текст светлый, как было */
-html body.home :is(.autumn-promo,.youtube,.contact) :is(h2,h3,.c-phone){color:#fbf6ee!important}
-html body.home :is(.autumn-promo,.youtube,.contact) :is(p,.lead){color:rgba(247,237,221,.78)!important}
-html body.home :is(.autumn-promo,.youtube,.contact) :is(.eyebrow,.ap-eyebrow){color:#cdb3a0!important}
-html body.home .contact .foot a{color:#cdb3a0!important}
+html body.v2s :is(.autumn-promo,.youtube,.contact) :is(h2,h3,.c-phone){color:#fbf6ee!important}
+html body.v2s :is(.autumn-promo,.youtube,.contact) :is(p,.lead){color:rgba(247,237,221,.78)!important}
+html body.v2s :is(.autumn-promo,.youtube,.contact) :is(.eyebrow,.ap-eyebrow){color:#cdb3a0!important}
+html body.v2s .contact .foot a{color:#cdb3a0!important}
 /* все кнопки в одном стиле: Jost 400, 13px, разрядка, без капса и жирного */
-html body.home :is(.btn,.c-cta,.ap-btn,.insta-follow,.btn-wa,.btn-line){font:400 13px/1 'Jost',sans-serif!important;letter-spacing:.06em!important;text-transform:none!important;border-radius:0!important}
-html body.home .insta-follow{padding:15px 28px;border-color:var(--t12)!important;color:var(--t12)!important}
-html body.home .room-cap i{font:400 13px/1 'Jost',sans-serif!important;letter-spacing:.06em!important;font-style:normal}
+html body.v2s :is(.btn,.c-cta,.ap-btn,.insta-follow,.btn-wa,.btn-line){font:400 13px/1 'Jost',sans-serif!important;letter-spacing:.06em!important;text-transform:none!important;border-radius:0!important}
+html body.v2s .insta-follow{padding:15px 28px;border-color:var(--t12)!important;color:var(--t12)!important}
+html body.v2s .room-cap i{font:400 13px/1 'Jost',sans-serif!important;letter-spacing:.06em!important;font-style:normal}
 /* «Почему нас выбирают»: пункты сменяются сами, бегущая линия показывает время */
-html body.home .reason-item{border:0!important;border-radius:0!important;background:none!important;padding-bottom:26px!important}
-html body.home .reason-item::before{content:"";position:absolute;left:34px;right:34px;bottom:0;height:1px;background:var(--l12)}
-html body.home .reason-item::after{content:"";position:absolute;left:34px;right:34px;bottom:0;height:1px;background:var(--t12);transform:scaleX(0);transform-origin:left}
-html body.home .reason-item:not(.active) :is(h3,p){opacity:.55;transition:opacity .3s}
-html body.home .why.play .reason-item.active::after{animation:rbar 7s linear forwards}
-html body.home .why.play .reason-list:hover .reason-item.active::after{animation-play-state:paused}
-html body.home .why:not(.play) .reason-item.active::after{transform:scaleX(1)}
+html body.v2s .reason-item{border:0!important;border-radius:0!important;background:none!important;padding-bottom:26px!important}
+html body.v2s .reason-item::before{content:"";position:absolute;left:34px;right:34px;bottom:0;height:1px;background:var(--l12)}
+html body.v2s .reason-item::after{content:"";position:absolute;left:34px;right:34px;bottom:0;height:1px;background:var(--t12);transform:scaleX(0);transform-origin:left}
+html body.v2s .reason-item:not(.active) :is(h3,p){opacity:.55;transition:opacity .3s}
+html body.v2s .why.play .reason-item.active::after{animation:rbar 7s linear forwards}
+html body.v2s .why.play .reason-list:hover .reason-item.active::after{animation-play-state:paused}
+html body.v2s .why:not(.play) .reason-item.active::after{transform:scaleX(1)}
 @keyframes rbar{to{transform:scaleX(1)}}
-@media(max-width:850px){html body.home .reason-item::before,html body.home .reason-item::after{left:18px;right:18px}}
-@media(prefers-reduced-motion:reduce){html body.home .why.play .reason-item.active::after{animation:none;transform:scaleX(1)}}
+@media(max-width:850px){html body.v2s .reason-item::before,html body.v2s .reason-item::after{left:18px;right:18px}}
+@media(prefers-reduced-motion:reduce){html body.v2s .why.play .reason-item.active::after{animation:none;transform:scaleX(1)}}
 /* «Каталог «Осень» 2026» — тонкое начертание, как «Искусство в интерьере» */
-html body.home .autumn-promo h2,html body.home .autumn-promo h2 em{font-weight:300!important}
+html body.v2s .autumn-promo h2,html body.v2s .autumn-promo h2 em{font-weight:300!important}
 @media(max-width:850px){.v2-sw{top:76px;bottom:auto}}
 </style>
 </head>
-<body class="home">
+<body class="home v2s">
 <header class="nav">
 <div class="nav-inner">
 <a class="brand" href="#top">
@@ -2984,11 +2984,11 @@ html body.home .autumn-promo h2,html body.home .autumn-promo h2 em{font-weight:3
 (()=>{
 // доли рамки на рендере [x0,y0,x1,y1] по id файла на Диске (work/crops: поиск края рамки)
 const C=window.kkFrames||{};
-const sw=document.createElement('div');sw.className='v2-sw';
+const sw=document.createElement('div');sw.className='v2-sw';if(!document.querySelector('.hero'))sw.style.display='none';
 const V=[['a','Белый лист'],['b','На стене'],['c','Галерея'],['o','Как сейчас']];
 sw.innerHTML='<b>Карточки</b>'+V.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join('');
 document.body.append(sw);
-const set=v=>{document.body.dataset.v=v;sw.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));try{history.replaceState(null,'','?v='+v+location.hash)}catch(e){}};
+const set=v=>{document.body.dataset.v=v;sw.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(document.querySelector('.hero'))try{const q=new URLSearchParams(location.search);q.set('v',v);history.replaceState(null,'','?'+q+location.hash)}catch(e){}};
 sw.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.v)});
 set(new URLSearchParams(location.search).get('v')||'a');
 const idOf=src=>(String(src).match(/\/d\/([\w-]{20,})/)||[])[1];
@@ -3004,10 +3004,20 @@ function frame(img){
   const fit=()=>{const a=img.naturalWidth*fw/(img.naturalHeight*fh);box.style.aspectRatio=a;box.classList.add(a>=1?'w':'h','ok')};
   img.complete&&img.naturalWidth?fit():img.addEventListener('load',fit,{once:true});
 }
-const run=()=>document.querySelectorAll('.product-image').forEach(p=>{const i=p.querySelector(':scope>.product-slides>img:first-child,:scope>img');if(i)frame(i)});
+const run=()=>{document.querySelectorAll('.product-image').forEach(p=>{const i=p.querySelector(':scope>.product-slides>img:first-child,:scope>img');if(i)frame(i)});document.querySelectorAll('.thumb>img').forEach(frame)};
 const list=document.querySelector('#products');
 if(list)new MutationObserver(run).observe(list,{childList:true,subtree:true});
 run();
+// большое фото на карточке товара: рама без фона, другие фото — как есть
+const app=document.querySelector('#app');
+if(app){const sync=()=>{const mw=app.querySelector('.main-image'),mi=mw&&mw.querySelector(':scope>img');if(!mi)return;const c=C[idOf(mi.getAttribute('src'))];let box=mw.querySelector('.fr-box');
+  if(!c){mw.classList.remove('framed');return}
+  if(!box){box=document.createElement('div');box.className='fr-box';box.innerHTML='<img alt="">';mw.append(box)}
+  const im=box.firstChild,[x0,y0,x1,y1]=c,fw=x1-x0,fh=y1-y0;
+  Object.assign(im.style,{position:'absolute',maxWidth:'none',width:100/fw+'%',height:100/fh+'%',left:-x0/fw*100+'%',top:-y0/fh*100+'%'});
+  const fit=()=>{const a=im.naturalWidth*fw/(im.naturalHeight*fh);box.style.aspectRatio=a;box.classList.remove('w','h');box.classList.add(a>=1?'w':'h','ok');mw.classList.add('framed')};
+  if(im.getAttribute('src')!==mi.getAttribute('src')){im.src=mi.getAttribute('src');im.addEventListener('load',fit,{once:true})}else fit()};
+ new MutationObserver(()=>{sync();run()}).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});sync()}
 })();
 // без висящих предлогов: неразрывный пробел после слов из 1–2 букв и «что/для/без/под/над/при/про»
 (()=>{const re=/(^|[\s(«"—])([а-яёА-ЯЁa-zA-Z]{1,2}|для|без|под|над|при|про|что|как|или|от|до)\s+(?=\S)/g;
