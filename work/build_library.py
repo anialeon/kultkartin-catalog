@@ -46,7 +46,7 @@ PAGE = '''<!doctype html>
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{image}">
-<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="icon" href="../assets/favicon.png?v=2" type="image/png">
 <script>location.replace('../biblioteka.html?art={art}')</script>
 <meta http-equiv="refresh" content="0;url=../biblioteka.html?art={art}">
 </head><body style="background:#fbf6ee;font:16px Manrope,Arial,sans-serif"><a href="../biblioteka.html?art={art}">{title}</a></body></html>
