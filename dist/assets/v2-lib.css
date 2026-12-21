@@ -2,10 +2,10 @@
 body.v2l :is(.lib,.lb){--bg:#fff;--paper:#f3f0eb;--ink:#4f3e35;--muted:#8c7d73;--line:#e7e2db;--wine:#4f3e35;--cream:#fff;--sans:'Jost',Arial,sans-serif}
 html body.v2l .lib{background:#fff;font:300 17px/1.65 var(--sans);letter-spacing:.04em}
 html body.v2l .lib :is(button,span,i){font-weight:300}
-/* заголовок по центру, как на странице «Библиотеки» */
+/* заголовок и подзаголовок по левому краю сетки (Анна, 2026-12-21) */
 html body.v2l .lib-back{font:300 13px/1 var(--sans);letter-spacing:.05em;text-transform:none;color:var(--ink);margin-top:28px}
-html body.v2l .lib h1{font:500 clamp(36px,4.2vw,56px)/1.08 var(--serif);letter-spacing:0;text-align:center;color:var(--ink);margin:clamp(20px,2.6vw,36px) 0 16px}
-html body.v2l .lib-lead{font-size:17px;line-height:1.65;color:var(--ink);text-align:center;max-width:40em;margin:0 auto;text-wrap:balance}
+html body.v2l .lib h1{font:500 clamp(36px,4.2vw,56px)/1.08 var(--serif);letter-spacing:0;text-align:left;color:var(--ink);margin:clamp(20px,2.6vw,36px) 0 16px}
+html body.v2l .lib-lead{font-size:17px;line-height:1.65;color:var(--ink);text-align:left;max-width:40em;margin:0;text-wrap:pretty}
 /* панель: разделы и темы */
 html body.v2l .bar{margin-top:clamp(28px,3vw,44px);border-top:1px solid var(--line)}
 html body.v2l :is(.kinds,.krow){border-color:var(--line)}
