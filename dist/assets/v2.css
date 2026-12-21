@@ -86,3 +86,4 @@ html body.v2s .why:not(.play) .reason-item.active::after{transform:scaleX(1)}
 /* «Каталог «Осень» 2026» — тонкое начертание, как «Искусство в интерьере» */
 html body.v2s .autumn-promo h2,html body.v2s .autumn-promo h2 em{font-weight:300!important}
 html body.v2s :is(.main-image,.product-image) img.fit{background:#fff!important}
+html body.v2s .fav-btn{text-transform:none!important;font:400 13px/1 "Jost",sans-serif!important;letter-spacing:.06em!important}
