@@ -206,6 +206,17 @@ def work_kind(w):
     return {'Живопись': 'картина', 'Абстракция': 'абстрактная картина', 'Фотография': 'фотопостер'}.get(w['material'], 'постер')
 
 
+ROOMS_GEN = {'гостиная': 'гостиной', 'спальня': 'спальни', 'кухня': 'кухни', 'столовая': 'столовой', 'прихожая': 'прихожей',
+             'кабинет': 'кабинета', 'детская': 'детской'}
+
+
+def alt_text(w):
+    """Подпись картинки, как altText() в site.js: что изображено + «картина в раме для гостиной, спальни» (Google Картинки, 2026-12-21)."""
+    rooms = w['rooms'] or ROOMS_BY_THEME.get(w['theme'].lower(), 'спальня, гостиная, кухня')
+    gen = [ROOMS_GEN[x.strip().lower()] for x in rooms.split(',') if x.strip().lower() in ROOMS_GEN][:2]
+    return (w['alt'] or w['name']).rstrip('. ') + ' — картина в раме' + (' для ' + ' и '.join(gen) if gen else '')
+
+
 def product_url(w):
     return f'{SITE}/kartiny/{w["id"]}.html'
 
@@ -213,7 +224,7 @@ def product_url(w):
 def jsonld(works, faq):
     store = {
         '@type': 'Store', '@id': SITE + '/#store', 'name': 'КУЛЬТКАРТИН',
-        'alternateName': 'Студия декора «Культкартин»', 'url': SITE + '/', 'logo': LOGO, 'image': OG_IMAGE,
+        'alternateName': ['Культкартин', 'Культ картин', 'KULTKARTIN', 'Kult Kartin', 'Студия декора «Культкартин»'], 'url': SITE + '/', 'logo': LOGO, 'image': OG_IMAGE,
         'description': 'Авторские картины, графика и иллюстрации для интерьера в раме с паспарту. Подбор под интерьер, студия в Астане, онлайн-заказ в Москве.',
         'telephone': '+7 707 101 08 14', 'email': 'zakaz@kultkartin.ru',
         'address': {'@type': 'PostalAddress', 'streetAddress': 'Кабанбай батыра 60/10, офис 2', 'addressLocality': 'Астана', 'addressCountry': 'KZ'},
@@ -226,7 +237,7 @@ def jsonld(works, faq):
     }
     graph = [
         store,
-        {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'КУЛЬТКАРТИН', 'inLanguage': 'ru', 'publisher': {'@id': SITE + '/#store'}},
+        {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'КУЛЬТКАРТИН', 'alternateName': ['Культкартин', 'Культ картин', 'KULTKARTIN'], 'inLanguage': 'ru', 'publisher': {'@id': SITE + '/#store'}},
         {'@type': 'ItemList', 'name': 'Каталог картин КУЛЬТКАРТИН', 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'url': product_url(w), 'name': w['name'], 'description': seo_text(w)} for i, w in enumerate(works)]},
     ]
@@ -247,7 +258,7 @@ def catalog_cards(works):
         meta = ' · '.join(x for x in (w['material'], w['meta_size']) if x)
         cards.append(
             f'<article class="product" data-product-id="{w["id"]}">\n<div class="product-image">\n'
-            f'<img loading="lazy" src="{e(w["thumb"])}" alt="{e(w["alt"] or w["name"])}">\n'
+            f'<img loading="lazy" src="{e(w["thumb"])}" alt="{e(alt_text(w))}">\n'
             f'<button class="heart" data-id="{w["id"]}" aria-label="Добавить в избранное">{heart}</button>\n</div>\n'
             f'<h3><a href="kartiny/{w["id"]}.html">{e(w["name"])}</a></h3>\n<div class="meta">{e(meta)}</div>\n'
             f'<div class="price">{"от " if w["from"] else ""}{money(w["rub"])} ₽</div>\n</article>')
@@ -374,7 +385,7 @@ def product_page(template, w):
     thumbs = ''.join(f'<button class="thumb{"" if i else " active"}" type="button" data-src="{e(src)}" aria-label="Фото {i + 1}"><img src="{e(src)}" alt=""></button>' for i, src in enumerate(images))
     fit = ' class="fit"' if w['material'] == 'Живопись' else ''
     app = (f'<a class="back" href="/#catalog"><span>←</span>Вернуться в каталог</a><div class="product-layout"><div class="gallery"><div class="thumbs">{thumbs}</div><div class="main-image">'
-           f'<img{fit} src="{e(w["img"])}" alt="{e(w["alt"] or w["name"])}" fetchpriority="high"></div></div><div class="product-info"><h1>{e(w["name"])}</h1><p class="meta">{e(meta)}</p>'
+           f'<img{fit} src="{e(w["img"])}" alt="{e(alt_text(w))}" fetchpriority="high"></div></div><div class="product-info"><h1>{e(w["name"])}</h1><p class="meta">{e(meta)}</p>'
            f'<p class="price">{price}</p><div class="product-details">' + (f'<p>{e(w["description"])}</p>' if w['description'] else '')
            + (f'<p>На фото: {e(w["photo"])}</p>' if w['photo'] else '')
            + (f'<h3>Доступно в следующих размерах</h3><ul class="size-list">{sizes}</ul><p class="details-note">Цены фиксированные и уже включают раму, паспарту, декор, иллюстрацию и бумагу.</p>' if sizes else '')
@@ -556,7 +567,9 @@ def main():
             'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'YandexBot', 'YandexAdditional', 'Bingbot']
     robots = ['User-agent: *', 'Allow: /', 'Disallow: /favorites.html', '']
     for b in bots:
-        robots += [f'User-agent: {b}', 'Allow: /', 'Disallow: /favorites.html', '']
+        robots += [f'User-agent: {b}', 'Allow: /', 'Disallow: /favorites.html'] + (['Clean-param: cur&utm_source&utm_medium&utm_campaign&utm_content&utm_term'] if b.startswith('Yandex') else []) + ['']
+    # ?cur= и метки — та же страница, иначе Яндекс считает их дублями title/description (2026-12-21)
+    robots += ['User-agent: Yandex', 'Allow: /', 'Disallow: /favorites.html', 'Clean-param: cur&utm_source&utm_medium&utm_campaign&utm_content&utm_term', '']
     robots += [f'Sitemap: {SITE}/sitemap.xml', '']
     open(os.path.join(DIST, 'robots.txt'), 'w', encoding='utf-8').write('\n'.join(robots))
 

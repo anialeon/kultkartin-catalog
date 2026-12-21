@@ -49,13 +49,20 @@ Disallow: /favorites.html
 User-agent: YandexBot
 Allow: /
 Disallow: /favorites.html
+Clean-param: cur&utm_source&utm_medium&utm_campaign&utm_content&utm_term
 
 User-agent: YandexAdditional
 Allow: /
 Disallow: /favorites.html
+Clean-param: cur&utm_source&utm_medium&utm_campaign&utm_content&utm_term
 
 User-agent: Bingbot
 Allow: /
 Disallow: /favorites.html
+
+User-agent: Yandex
+Allow: /
+Disallow: /favorites.html
+Clean-param: cur&utm_source&utm_medium&utm_campaign&utm_content&utm_term
 
 Sitemap: https://kultkartin.com/sitemap.xml
