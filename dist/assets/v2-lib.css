@@ -1,0 +1,84 @@
+/* ===== Библиотеки «Картины» и «Картины в раме» — в стиле «Живых фото», без фото-обложки (Анна, 2026-12-21) ===== */
+body.v2l :is(.lib,.lb){--bg:#fff;--paper:#f3f0eb;--ink:#4f3e35;--muted:#8c7d73;--line:#e7e2db;--wine:#4f3e35;--cream:#fff;--sans:'Jost',Arial,sans-serif}
+html body.v2l .lib{background:#fff;font:300 17px/1.65 var(--sans);letter-spacing:.04em}
+html body.v2l .lib :is(button,span,i){font-weight:300}
+/* заголовок по центру, как на странице «Библиотеки» */
+html body.v2l .lib-back{font:300 13px/1 var(--sans);letter-spacing:.05em;text-transform:none;color:var(--ink);margin-top:28px}
+html body.v2l .lib h1{font:500 clamp(36px,4.2vw,56px)/1.08 var(--serif);letter-spacing:0;text-align:center;color:var(--ink);margin:clamp(20px,2.6vw,36px) 0 16px}
+html body.v2l .lib-lead{font-size:17px;line-height:1.65;color:var(--ink);text-align:center;max-width:40em;margin:0 auto;text-wrap:balance}
+/* панель: разделы и темы */
+html body.v2l .bar{margin-top:clamp(28px,3vw,44px);border-top:1px solid var(--line)}
+html body.v2l :is(.kinds,.krow){border-color:var(--line)}
+html body.v2l :is(.kinds button,.kinds .k-lbl){font:300 14px/1.3 var(--sans);letter-spacing:.04em;text-transform:none}
+html body.v2l .kinds .k-lbl{color:var(--muted)}
+html body.v2l .themes-wrap::before{content:none}
+html body.v2l .themes{gap:4px 24px}
+html body.v2l .themes button{font:500 19px/1.3 var(--serif);letter-spacing:0;color:var(--muted)}
+html body.v2l .themes button:is(.on,:hover){color:var(--ink)}
+html body.v2l .themes button.on{text-decoration-color:var(--ink)}
+html body.v2l .lib sup{font:400 10px var(--sans);letter-spacing:.02em}
+html body.v2l .th-arr:hover{color:#fff}
+/* строка над результатами */
+html body.v2l .count{font-size:13px}
+html body.v2l :is(.seg button,.fmt button){font:300 13px/1 var(--sans);letter-spacing:.04em;text-transform:none;color:var(--ink)}
+html body.v2l :is(.seg,.fmt) button.on{background:var(--ink);color:#fff;font-weight:400}
+html body.v2l :is(.seg button svg,.fmt .ic,.lib-share svg,.lib-back svg){stroke-width:1}
+html body.v2l :is(.lib-share,.ser-share){font:300 13px/1 var(--sans);letter-spacing:.04em;text-transform:none}
+/* тема и серия: подпись строкой сверху, работы на всю ширину в светлых плитках */
+html body.v2l .theme h2{font:500 clamp(26px,2.4vw,34px)/1.15 var(--serif);letter-spacing:0;color:var(--ink)}
+html body.v2l .row{display:block;padding:20px 0 28px;border-color:var(--line)}
+html body.v2l .row-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 16px;margin-bottom:14px}
+html body.v2l .row-meta b{font:500 clamp(21px,1.8vw,24px)/1.2 var(--serif);letter-spacing:0;white-space:normal}
+html body.v2l .row-meta span{font-size:14px;margin:0}
+html body.v2l .ser-share{margin:0 0 0 auto;text-underline-offset:4px;text-decoration-thickness:1px}
+html body.v2l .strip{gap:14px;padding:0}
+html body.v2l .strip button{width:168px;padding:14px 12px 12px;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:206px}
+html body.v2l .strip img{width:auto;height:auto;max-width:100%;max-height:150px;margin:auto auto 0}
+html body.v2l .strip button i{position:static;align-self:stretch;margin-top:12px;padding:0;background:none;text-align:left;font:300 12px/1.3 var(--sans);font-style:normal;letter-spacing:.03em;overflow-wrap:anywhere}
+html body.v2l .strip button:hover img{transform:translateY(-3px)}
+/* сетка и обзор */
+html body.v2l .grid{gap:32px 14px}
+html body.v2l .tile .box{background:var(--paper);padding:22px;align-items:center}
+html body.v2l .tile b{font:500 18px/1.2 var(--serif);letter-spacing:0;color:var(--ink)}
+html body.v2l .tile span:not(.box){font-size:14px}
+html body.v2l .ov-sec h3{font:500 24px/1.15 var(--serif);letter-spacing:0;color:var(--ink)}
+html body.v2l .ov-sec h3 span{font:300 12px var(--sans)}
+html body.v2l .mosaic button i{font:300 10px/1.2 var(--sans);font-style:normal;background:#fff}
+html body.v2l .index a{border-color:var(--line)}
+/* рамы: мягкая тень, как в каталоге */
+html body.v2l.ramy :is(.strip img,.tile img){box-shadow:0 1px 1px rgba(40,26,18,.10),0 6px 10px -4px rgba(40,26,18,.16),0 14px 22px -12px rgba(40,26,18,.22)}
+/* просмотр */
+html body.v2l .lb{background:rgba(20,14,13,.94)}
+html body.v2l .lb h4{font:500 34px/1.1 var(--serif);letter-spacing:0;color:#fff}
+html body.v2l .lb :is(p,dt,dd){font:300 15px/1.6 var(--sans);letter-spacing:.03em}
+html body.v2l .lb a{font:400 13px/1 var(--sans);letter-spacing:.06em;text-transform:none;background:#fff;color:#4f3e35;border-color:#fff;padding:15px 28px}
+html body.v2l .lb .lib-share-btn{font:300 13px/1 var(--sans);letter-spacing:.04em;text-transform:none;margin-top:18px}
+html body.v2l .lib-top{background:#fff;border-color:#e7e2db;color:#4f3e35}
+html body.v2l .lib-top:hover{background:#4f3e35;color:#fff}
+html body.v2l .lib-toast{background:#4f3e35;color:#fff;font:300 14px/1 'Jost',Arial,sans-serif}
+@media(max-width:850px){
+html body.v2l .tools-btn{display:none}
+html body.v2l .themes button{font-size:19px}
+html body.v2l .strip{gap:8px}
+html body.v2l .strip button{width:calc(50% - 4px);min-height:190px}
+html body.v2l .strip img{max-height:136px}
+html body.v2l .grid{gap:24px 8px}
+html body.v2l .tile .box{padding:14px}
+html body.v2l .lb h4{font-size:26px}
+}
+/* цифры в артикулах одной высоты */
+html body.v2l :is(.lib,.lb){font-variant-numeric:lining-nums}
+html body.v2l :is(.tile b,.lb h4,.row-meta b){font-variant-numeric:lining-nums}
+/* обзор: артикул под работой, не поверх */
+html body.v2l .mosaic{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:16px 10px}
+html body.v2l .mosaic button{aspect-ratio:auto;flex-direction:column;justify-content:flex-end;min-width:0}
+html body.v2l .mosaic img{max-height:84px;margin:auto auto 0}
+html body.v2l .mosaic button i{position:static;align-self:stretch;margin-top:6px;padding:0;text-align:center;overflow-wrap:anywhere}
+@media(max-width:850px){html body.v2l .mosaic{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px}}
+html body.v2l .lb-x{z-index:3;background:rgba(20,14,13,.7)}
+@media(max-width:850px){
+html body.v2l .bar>.kinds{padding-left:0;padding-right:0}
+html body.v2l .prc button{flex:none;font-size:12px;letter-spacing:.01em;padding:0 9px}
+html body.v2l .lb{align-items:flex-start;padding-top:72px;overflow-y:auto}
+}
+@media(max-width:850px){html body.v2l .lb .lib-share-btn{margin-left:auto;margin-right:auto}html body.v2l .lb-mat img{max-height:44vh}}
