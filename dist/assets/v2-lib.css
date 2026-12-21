@@ -98,3 +98,6 @@ html body.v2l .tile .box{padding:0}
 }
 /* тени рам не выглядывают по бокам закреплённой панели */
 html body.v2l :is(.bar,.theme h2){box-shadow:-16px 0 0 #fff,16px 0 0 #fff}
+/* браузер не сдвигает прокрутку сам, когда список перерисован фильтром; короткий список не поднимает футер под панель */
+html body.v2l .lib{overflow-anchor:none}
+html body.v2l #view{min-height:calc(100vh - var(--stick,150px) - 60px)}
