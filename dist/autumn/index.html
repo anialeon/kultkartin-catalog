@@ -566,6 +566,7 @@ body.on-theme .chapter{opacity:0}
 .mgr{position:fixed;right:var(--pad);bottom:20px;z-index:55;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .mgr-links{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 .mgr-links a{background:var(--paper);border:1px solid var(--line);height:40px;padding:0 16px;border-radius:40px;display:flex;align-items:center;font-size:12.5px;font-weight:600;opacity:0;transform:translateY(12px);pointer-events:none;transition:.4s var(--out);box-shadow:0 8px 20px rgba(40,25,15,.08)}
+.mgr{pointer-events:none}.mgr-btn{pointer-events:auto}
 .mgr.open .mgr-links a{opacity:1;transform:none;pointer-events:auto}
 .mgr.open .mgr-links a:nth-child(2){transition-delay:.05s}.mgr.open .mgr-links a:nth-child(1){transition-delay:.1s}
 .mgr-btn{height:50px;padding:0 20px 0 8px;border-radius:50px;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;box-shadow:0 14px 30px -10px rgba(30,20,10,.5)}
