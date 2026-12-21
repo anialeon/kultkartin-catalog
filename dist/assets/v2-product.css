@@ -1,0 +1,31 @@
+/* ===== Карточка товара в новом стиле ===== */
+html body.v2s .product-page{font-family:'Jost',Arial,sans-serif}
+html body.v2s .back{font:300 13px 'Jost',sans-serif;letter-spacing:.06em;color:var(--t12)}
+html body.v2s .product-layout{gap:clamp(32px,5vw,72px)}
+html body.v2s .main-image{border-radius:0!important;background:#fff!important}
+html body.v2s .main-image.framed>img{opacity:0}
+html body.v2s .main-image .fr-box{position:absolute;left:50%;top:50%;translate:-50% -50%;overflow:hidden;box-shadow:0 1px 1px rgba(40,26,18,.10),0 8px 14px -6px rgba(40,26,18,.18),0 26px 44px -20px rgba(40,26,18,.26)}
+html body.v2s .main-image .fr-box.w{width:76%}html body.v2s .main-image .fr-box.h{height:76%}
+html body.v2s .main-image:not(.framed) .fr-box{display:none}
+html body.v2s .main-image .int-note{border-radius:0;font:300 11px 'Jost',sans-serif;letter-spacing:.04em}
+html body.v2s .thumb{border-radius:0!important;background:#fff!important;border:1px solid var(--l12)!important;position:relative}
+html body.v2s .thumb.active{border-color:var(--t12)!important}
+html body.v2s .thumb .fr{position:absolute;inset:0}
+html body.v2s .thumb .fr-box{box-shadow:0 1px 1px rgba(40,26,18,.12),0 4px 6px -3px rgba(40,26,18,.2)}
+html body.v2s .thumb .fr-box.w{width:74%!important}html body.v2s .thumb .fr-box.h{height:74%!important}
+html body.v2s .product-info h1{font:500 clamp(34px,3.4vw,46px)/1.1 'Cormorant Garamond',serif;letter-spacing:0;color:var(--t12);margin:0 0 10px}
+html body.v2s .product-info .meta{font:300 15px/1.6 'Jost',sans-serif;letter-spacing:.04em;color:var(--t12m)}
+html body.v2s .product-info .price{font:300 21px/1.35 'Jost',sans-serif;letter-spacing:.04em;color:var(--t12)}
+html body.v2s .product-info .price small,html body.v2s .size-price small,html body.v2s .size-now{font-weight:300;color:var(--t12m)}
+html body.v2s .product-info .order{border-radius:0;background:var(--t12);color:#fff;font:400 13px/1 'Jost',sans-serif;letter-spacing:.06em;text-transform:none;padding:16px 30px}
+html body.v2s .product-info .order:hover{background:#3b2e27;transform:none}
+html body.v2s .product-details{border-color:var(--l12)}
+html body.v2s .product-details p{font:300 15px/1.65 'Jost',sans-serif;letter-spacing:.03em;color:var(--t12)}
+html body.v2s .product-details h3{font:400 11px 'Jost',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--t12m);margin:22px 0 6px}
+html body.v2s .size-list li{border-color:var(--l12);font:300 14px 'Jost',sans-serif;letter-spacing:.03em}
+html body.v2s .size-code{border-radius:0!important;border-color:var(--l12);font:400 13px 'Jost',sans-serif;color:var(--t12)}
+html body.v2s .size-list li.is-current .size-code{background:var(--t12);border-color:var(--t12)}
+html body.v2s .size-dim{color:var(--t12)}
+html body.v2s .size-price{font-weight:400;color:var(--t12)}
+html body.v2s .details-note{font-size:13px!important;color:var(--t12m)!important}
+html body.v2s .catalog .title{margin-bottom:clamp(32px,4vw,52px)!important}

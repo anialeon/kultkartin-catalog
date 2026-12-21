@@ -375,7 +375,7 @@ def product_page(template, w):
     page = page.replace("<script>document.documentElement.classList.add('kk-wait')</script>\n", '', 1)
     page = page.replace('</head>', f'<link rel="preload" as="image" href="{e(w["img"])}" fetchpriority="high">\n</head>', 1)
     page = page.replace('</head>', f'<script type="application/ld+json" id="productJsonLd">{product_jsonld(w)}</script>\n</head>', 1)
-    page = page.replace('<body>', f'<body data-product-id="{w["id"]}" data-canonical="{url}">', 1)
+    page = page.replace('<body class="v2s">', f'<body class="v2s" data-product-id="{w["id"]}" data-canonical="{url}">', 1)
     page = page.replace('href="#contacts"', f'href="kartiny/{w["id"]}.html#contacts"')
     price = ('от ' if w['from'] else '') + f'{money(w["rub"])} ₽ / {money(w["kzt"])} ₸' if w['rub'] or w['kzt'] else 'Цена по запросу'
     sizes = ''.join(f'<li><span class="size-code">{e(s["code"])}</span><span class="size-dim">{e("Общий габарит " + s["dims"] if s["dims"] else "")}</span>'
