@@ -441,7 +441,7 @@ const pos=(g,p)=>`background-image:url(${BASE}t/${encodeURIComponent(g.n)}.jpg);
 function tree(){const T=[];groups.forEach(g=>{let t=T.find(x=>x.t===g.t);if(!t)T.push(t={t:g.t,S:[]});let s=t.S.find(x=>x.s===g.s);if(!s)t.S.push(s={s:g.s,G:[]});s.G.push(g)});return T}
 const norm=s=>String(s||'').toLowerCase().replace(/ё/g,'е');
 const CH={'чёрная':'#1d1a19','тёмно-коричневая':'#3a2a22','коричневая':'#7a5236','медная':'#a8642a','золотая':'#c9a45a','светлое золото':'#d8c79c','серебряная':'#a9a9a6','белая':'#f4f1ea','зелёная':'#5d6a3c','синяя':'#2e5f73'};
-function hay(g){return norm([g.n,'№'+g.n,g.t,g.s,g.mini&&('арт '+g.mini.id),...g.variants.flatMap(v=>[v.id,'рама '+v.r,'рама'+v.r,v.rc,v.rc&&v.rc+' рама','паспарту '+v.pp,v.cm]),...g.products.map(p=>p.name),...g.photos.map(p=>p.rel.split('/').pop())].join(' '))}
+function hay(g){return norm([g.nm||g.n,g.nm?'':'№'+g.n,g.t,g.s,g.mini&&('арт '+g.mini.id),...g.variants.flatMap(v=>[v.id,'рама '+v.r,'рама'+v.r,v.rc,v.rc&&v.rc+' рама','паспарту '+v.pp,v.cm]),...g.products.map(p=>p.name),...g.photos.map(p=>p.rel.split('/').pop())].join(' '))}
 function filter(){
   const q=norm($('lfQ').value).trim(),words=q.split(/\s+/).filter(Boolean);let ph=0,il=0;
   document.querySelectorAll('.lf-row').forEach(r=>{const g=groups[+r.dataset.g],ok=!words.length||words.every(w=>g.hay.includes(w));r.classList.toggle('lf-hide',!ok);if(ok){il++;ph+=g.photos.length}});
@@ -469,7 +469,7 @@ function row(g){
   const art=(g.mini?`<figure><div class="lf-cell">${tile(g,g.mini,add(g.mini,'mini'),0,box(g,g.mini,SZ))}</div><b>Арт. ${esc(g.mini.id)}</b>библиотека</figure>`:'')+
     g.variants.map(v=>`<figure><div class="lf-cell">${tile(g,v,add(v,'var'),0,box(g,v,SZ))}</div><b>${esc(v.id)}</b>${esc(v.cm)} см · рама ${esc(v.r)}${v.rc?' ('+esc(v.rc)+')':''} · паспарту ${esc(v.pp)}</figure>`).join('')+
     (g.products.length?`<div class="lf-prod">На сайте: ${g.products.map(p=>`<a href="https://kultkartin.com/kartiny/${esc(p.id)}.html" target="_blank" rel="noopener">${esc(p.name)}</a>`).join('')}</div>`:'');
-  return `<article class="lf-row" id="i${esc(g.n)}" data-g="${g.i}"><div class="lf-meta"><b>№ ${esc(g.n)}</b><span>${g.photos.length} фото${g.variants.length?' · '+g.variants.length+' вар. в раме':''}</span></div><div>`+
+  return `<article class="lf-row" id="i${esc(g.n)}" data-g="${g.i}"><div class="lf-meta"><b>${g.nm?esc(g.nm):'№ '+esc(g.n)}</b><span>${g.photos.length} фото${g.variants.length?' · '+g.variants.length+' вар. в раме':''}</span></div><div>`+
     (art?`<div class="lf-art">${art}</div>`:'')+`<div class="lf-photos">${g.photos.map(p=>`<figure class="lf-ph">${tile(g,p,add(p,'photo'))}</figure>`).join('')}</div></div></article>`;
 }
 const enc=s=>s.split('/').map(encodeURIComponent).join('/');
@@ -482,10 +482,10 @@ function show(i){
   /* на сайте крупно — отдельные файлы: живое фото b/…, вариант в раме — исходник библиотеки «в раме» (1100 px), миниатюра — библиотека картин */
   const src=!root.dataset.big?'':kind==='photo'?(p.b?BASE+'b/'+p.b:''):kind==='var'?'/assets/ramy/'+encodeURIComponent(p.id)+'.webp':'/assets/lib/'+encodeURIComponent(p.id)+'.webp';
   $('lfImg').innerHTML=`<div class="pic${kind==='mini'?' mini':''}" style="${pos(g,p)};width:${W}px;height:${Hh}px">${src?`<img src="${src}" alt="" width="${W}" height="${Hh}">`:''}</div>`;
-  $('lfT').textContent=kind==='photo'?'№ '+g.n:kind==='mini'?'Арт. '+p.id:p.id;
+  $('lfT').textContent=kind==='photo'?g.nm||'№ '+g.n:kind==='mini'?'Арт. '+p.id:p.id;
   $('lfP').textContent=kind==='var'?`${p.cm} см · рама ${p.r}${p.rc?' ('+p.rc+')':''} · паспарту ${p.pp}`:`${g.s} · ${g.t}`;
   /* оригиналы — в папке ААня на Диске Анны (2026-11-29): «тел общие» → ААня/тел общие/…, iCloud → ААня/Живые фото iCloud/… */
-  const path=kind==='photo'?(p.ic?'Живые фото iCloud/'+p.ic:p.y?'тел общие/'+p.rel:''):'';
+  const path=kind==='photo'?(p.ic?'Живые фото iCloud/'+p.ic:p.y?'тел общие/'+p.rel:p.o?p.rel:''):'';
   $('lfDl').hidden=!path;$('lfDl2').hidden=!(kind==='photo'&&p.y);
   if(path){const full=g.root+'/'+path;$('lfDl').href='https://disk.yandex.ru/client/disk/'+enc(full.split('/').slice(0,-1).join('/'))+'?idApp=client&dialog=slider&idDialog='+encodeURIComponent('/disk/'+full)}
   if(kind==='photo'&&p.y)$('lfDl2').href=g.yd+enc(p.rel);
