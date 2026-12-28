@@ -353,6 +353,7 @@ body .idea-hero-in{padding-top:28px!important;padding-bottom:32px!important}
 .nal-lead{max-width:620px;font:300 17px/1.6 'Jost',sans-serif;color:#3f3833;margin:0}
 .nal-wall{display:flex;flex-direction:column;gap:clamp(36px,4vw,56px)}
 .nal-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.nal-row.part{justify-content:flex-start}
 .nal-wall .nal-empty{grid-column:1/-1}
 .nal-tile{display:flex;flex-direction:column;flex:none;width:var(--pw,auto);cursor:pointer;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}
 .nal-tile .pic{display:block;overflow:hidden;width:100%}
@@ -425,26 +426,25 @@ body .idea-hero-in{padding-top:28px!important;padding-bottom:32px!important}
 </style>
 <script>
 (()=>{
-const SHEET='1ApEOrnflSSqiTu9kDIQwuAk9LsWOL5Syw9VfSZWJh80',WA='77071010814',FAVKEY='kk-favorites';
+const ADMIN='https://admin.kultkartin.com',WA='77071010814';
 const $=s=>document.querySelector(s);
 const nb=t=>String(t||'').replace(/(^|[\s(«])([А-Яа-яЁё]{1,2}|и|а|в|с|к|о|у|на|по|за|из|до|от|не|для|без)\s/g,'$1$2 ');
 const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const driveId=u=>{const m=String(u).match(/(?:\/d\/|[?&]id=)([A-Za-z0-9_-]{20,})/);return m?m[1]:''};
 const img=(u,w)=>{const id=driveId(u);return id?`https://lh3.googleusercontent.com/d/${id}=w${w}-rw`:u};
-const yes=v=>['да','yes','true','1'].includes(String(v||'').trim().toLowerCase());
 let items=[],cur=null;
-// ВРЕМЕННО: пример из каталога «Осень», пока в листе «Наличие» нет фото работ без фона. Чтобы взять данные из таблицы — USE_DEMO=false.
-const USE_DEMO=true,DEMO=[{"id": "147", "name": "Discovery", "mat": "Живопись", "desc": "Абстрактная коллаж-живопись с фактурой льна и дерева в терракотовых, бежевых и чёрных тонах. Поможем подобрать оформление и обсудить размер под ваш интерьер.", "photos": ["/autumn/assets/works/w/147-0.webp", "/autumn/assets/works/w/147-1.webp", "/autumn/assets/works/w/147-2.webp", "/autumn/assets/works/w/147-3.webp", "/autumn/assets/works/w/147-4.webp", "/autumn/assets/works/w/147-5.webp"], "size": "", "stock": "", "cm": 60, "kzt": 180000, "rub": 34000}, {"id": "145", "name": "Янтарная дымка I", "mat": "Живопись", "desc": "Тёплая абстракция в янтарных и коричневых оттенках с мягкими переходами цвета. Поможем подобрать оформление и обсудить размер под ваш интерьер.", "photos": ["/autumn/assets/works/w/145-0.webp"], "size": "", "stock": "", "cm": 60, "kzt": 126000, "rub": 24000, "oldKzt": 180000, "oldRub": 34000, "reason": "Небольшой скол краски на углу рамы, на изображение не влияет", "defects": ["/autumn/assets/works/w/145-0.webp"]}, {"id": "153", "name": "Тыква", "mat": "Живопись", "desc": "Тёплая абстракция в оттенках жёлтого и оранжевого: яркий акцент для интерьера. Поможем подобрать оформление и обсудить размер под ваш интерьер.", "photos": ["/autumn/assets/works/w/153-0.webp", "/autumn/assets/works/w/153-1.webp", "/autumn/assets/works/w/153-2.webp", "/autumn/assets/works/w/153-3.webp"], "size": "", "stock": "Осталось 2 шт.", "cm": 60, "kzt": 180000, "rub": 34000}, {"id": "85", "name": "Остров в отражении", "mat": "Фотография", "desc": "Тёплая пейзажная фотография в сепии для спокойного пространства. Поможем подобрать размер, раму и паспарту под ваш интерьер.", "photos": ["/autumn/assets/works/w/85-0.webp", "/autumn/assets/works/w/85-1.webp", "/autumn/assets/works/w/pod-c2p-34b5-2.webp", "/autumn/assets/works/w/int-s12-c2-1969p-34b5-2.webp"], "size": "C · 48 × 48 см", "stock": "", "cm": 48.0, "kzt": 98000, "rub": 16000}, {"id": "89", "name": "Чернильные линии I", "mat": "Абстракция", "desc": "Графичная абстракция с живой линией для современного интерьера. Поможем подобрать размер, раму и паспарту под ваш интерьер.", "photos": ["/autumn/assets/works/w/89-0.webp", "/autumn/assets/works/w/89-1.webp", "/autumn/assets/works/w/89-2.webp", "/autumn/assets/works/w/pod-c2k2-09b8-4.webp", "/autumn/assets/works/w/int-s5-c2-841k2-09b8-4.webp"], "size": "C · 49 × 49 см", "stock": "", "cm": 49.0, "kzt": 74000, "rub": 12000, "oldKzt": 98000, "oldRub": 16000, "reason": "Выставочный образец: на стекле лёгкие потёртости, видно только под углом", "defects": ["/autumn/assets/works/w/89-1.webp", "/autumn/assets/works/w/89-2.webp"]}, {"id": "62", "name": "Колибри I", "mat": "Иллюстрация", "desc": "Яркая птица на мягком фоне для гостиной и спальни. Поможем подобрать размер, раму и паспарту под ваш интерьер.", "photos": ["/autumn/assets/works/w/62-0.webp", "/autumn/assets/works/w/62-1.webp", "/autumn/assets/works/w/62-2.webp", "/autumn/assets/works/w/pod-x1k1-11b4-4.webp", "/autumn/assets/works/w/int-s4-x1-104k1-11b4-4.webp"], "size": "X · 54,5 × 64,5 см", "stock": "Последняя", "cm": 54.5, "kzt": 98000, "rub": 16000}, {"id": "142", "name": "Бумажные слои", "mat": "Живопись", "desc": "Абстрактная композиция из бежевых, коричневых и чёрных слоёв с фактурой льна и бумаги. Сдержанная работа для современного интерьера. Поможем подобрать оформление и обсудить размер под ваш интерьер.", "photos": ["/autumn/assets/works/w/142-0.webp", "/autumn/assets/works/w/142-1.webp", "/autumn/assets/works/w/142-2.webp", "/autumn/assets/works/w/142-3.webp", "/autumn/assets/works/w/142-4.webp"], "size": "", "stock": "", "cm": 70, "kzt": 180000, "rub": 34000}, {"id": "137", "name": "Абстракция. Коричневые мазки I", "mat": "Абстракция", "desc": "Современная абстракция в природной гамме. Поможем подобрать размер, раму и паспарту под ваш интерьер.", "photos": ["/autumn/assets/works/w/137-0.webp", "/autumn/assets/works/w/137-1.webp", "/autumn/assets/works/w/137-2.webp", "/autumn/assets/works/w/pod-c2p0-1b5-2.webp", "/autumn/assets/works/w/int-s12-c2-856p01b5-2.webp"], "size": "C · 50 × 50 см", "stock": "", "cm": 50.0, "kzt": 98000, "rub": 16000}, {"id": "156", "name": "У окна", "mat": "Живопись", "desc": "Абстракция с горизонтальными полосами в охристых, бежевых и коричневых тонах, с фактурой холста. Поможем подобрать оформление и обсудить размер под ваш интерьер.", "photos": ["/autumn/assets/works/w/156-0.webp"], "size": "", "stock": "", "cm": 90, "kzt": 180000, "rub": 34000}, {"id": "99", "name": "Травы в сепии I", "mat": "Иллюстрация", "desc": "Сдержанная ботаника в тёплых тонах. Поможем подобрать размер, раму и паспарту под ваш интерьер.", "photos": ["/autumn/assets/works/w/99-0.webp", "/autumn/assets/works/w/99-1.webp", "/autumn/assets/works/w/pod-l1w1-11b655-4.webp", "/autumn/assets/works/w/int-s4-l1-239w1-11b655-4.webp"], "size": "L · 64,5 × 74,5 см", "stock": "Осталось 3 шт.", "cm": 64.5, "kzt": 128000, "rub": 21000}, {"id": "91", "name": "Чернильные линии III", "mat": "Абстракция", "desc": "Графичная абстракция с живой линией для современного интерьера. Поможем подобрать размер, раму и паспарту под ваш интерьер.", "photos": ["/autumn/assets/works/w/91-0.webp", "/autumn/assets/works/w/91-1.webp", "/autumn/assets/works/w/91-2.webp", "/autumn/assets/works/w/pod-c2k2-09b8-4.webp", "/autumn/assets/works/w/int-s5-c2-841k2-09b8-4.webp"], "size": "C · 49 × 49 см", "stock": "", "cm": 49.0, "kzt": 98000, "rub": 16000}, {"id": "9", "name": "Белые розы I", "mat": "Иллюстрация", "desc": "Нежная ботаническая иллюстрация с белыми розами в классической манере. Поможем подобрать размер, раму и паспарту под ваш интерьер.", "photos": ["/autumn/assets/works/w/9-0.webp", "/autumn/assets/works/w/9-1.webp", "/autumn/assets/works/w/9-2.webp", "/autumn/assets/works/w/pod-m166-168-rozy-4.webp", "/autumn/assets/works/w/int-s7-m166v11bs-4.webp"], "size": "M · 41,5 × 51,5 см", "stock": "", "cm": 41.5, "kzt": 55000, "rub": 10000, "oldKzt": 78000, "oldRub": 14000, "reason": "Паспарту чуть потемнело по краю от солнца в шоуруме", "defects": ["/autumn/assets/works/w/9-1.webp", "/autumn/assets/works/w/9-2.webp"]}, {"id": "146", "name": "Янтарная дымка II", "mat": "Живопись", "desc": "Абстракция с плавными вертикальными переходами золотого, оливкового и розового цветов. Поможем подобрать оформление и обсудить размер под ваш интерьер.", "photos": ["/autumn/assets/works/w/146-0.webp"], "size": "", "stock": "", "cm": 60, "kzt": 180000, "rub": 34000}, {"id": "86", "name": "Болотные травы на закате", "mat": "Фотография", "desc": "Мягкий пейзаж, который хорошо смотрится в паре с «Островом в отражении». Поможем подобрать размер, раму и паспарту под ваш интерьер.", "photos": ["/autumn/assets/works/w/86-0.webp", "/autumn/assets/works/w/86-1.webp", "/autumn/assets/works/w/pod-c2p-34b5-2.webp", "/autumn/assets/works/w/int-s12-c2-1969p-34b5-2.webp"], "size": "C · 48 × 48 см", "stock": "Осталось 2 из 4", "cm": 48.0, "kzt": 98000, "rub": 16000}, {"id": "103", "name": "Лаванда. Силуэт", "mat": "Графика", "desc": "Графичный растительный сюжет для светлых интерьеров. Поможем подобрать размер, раму и паспарту под ваш интерьер.", "photos": ["/autumn/assets/works/w/103-0.webp", "/autumn/assets/works/w/103-1.webp", "/autumn/assets/works/w/103-2.webp", "/autumn/assets/works/w/int-s13-l1-4242k2-03b5-1.webp"], "size": "L · 62,8 × 72,8 см", "stock": "", "cm": 62.8, "kzt": 128000, "rub": 21000}, {"id": "148", "name": "Вселенная", "mat": "Живопись", "desc": "Графичная абстракция: голубые линии на тёплом розово-бежевом фоне. Поможем подобрать оформление и обсудить размер под ваш интерьер.", "photos": ["/autumn/assets/works/w/148-0.webp", "/autumn/assets/works/w/148-1.webp", "/autumn/assets/works/w/148-2.webp", "/autumn/assets/works/w/148-3.webp"], "size": "", "stock": "", "cm": 60, "kzt": 180000, "rub": 34000}, {"id": "138", "name": "Абстракция. Коричневые мазки II", "mat": "Абстракция", "desc": "Тёплая абстракция для гостиной и кабинета. Поможем подобрать размер, раму и паспарту под ваш интерьер.", "photos": ["/autumn/assets/works/w/138-0.webp", "/autumn/assets/works/w/138-1.webp", "/autumn/assets/works/w/138-2.webp", "/autumn/assets/works/w/pod-c2p0-1b5-2.webp", "/autumn/assets/works/w/int-s12-c2-856p01b5-2.webp"], "size": "C · 50 × 50 см", "stock": "", "cm": 50.0, "kzt": 98000, "rub": 16000}, {"id": "164", "name": "Орхидеи в коричневых рамах", "mat": "Иллюстрация", "desc": "Графичные орхидеи на песочном фоне в рамах цвета тёмного дерева. Поможем подобрать оформление и обсудить размер под ваш интерьер.", "photos": ["/autumn/assets/works/w/164-0.webp", "/autumn/assets/works/w/164-1.webp", "/autumn/assets/works/w/164-2.webp", "/autumn/assets/works/w/164-3.webp"], "size": "", "stock": "", "cm": 60, "kzt": 180000, "rub": 34000}, {"id": "38", "name": "Классический фасад I", "mat": "Иллюстрация", "desc": "Архитектурная иллюстрация для кабинета и гостиной. Поможем подобрать размер, раму и паспарту под ваш интерьер.", "photos": ["/autumn/assets/works/w/38-0.webp", "/autumn/assets/works/w/38-1.webp", "/autumn/assets/works/w/38-2.webp", "/autumn/assets/works/w/pod-m1w1-11b655-4.webp", "/autumn/assets/works/w/int-s8-m1-541w1-11b655-4.webp"], "size": "M · 51,5 × 41,5 см", "stock": "", "cm": 51.5, "kzt": 78000, "rub": 14000}, {"id": "92", "name": "Чернильные линии IV", "mat": "Абстракция", "desc": "Графичная абстракция с живой линией для современного интерьера. Поможем подобрать размер, раму и паспарту под ваш интерьер.", "photos": ["/autumn/assets/works/w/92-0.webp", "/autumn/assets/works/w/92-1.webp", "/autumn/assets/works/w/92-2.webp", "/autumn/assets/works/w/pod-c2k2-09b8-4.webp", "/autumn/assets/works/w/int-s5-c2-841k2-09b8-4.webp"], "size": "C · 49 × 49 см", "stock": "", "cm": 49.0, "kzt": 98000, "rub": 16000}];
-const getFav=()=>{try{return JSON.parse(localStorage.getItem(FAVKEY)||'[]')}catch(e){return[]}};
-const setFav=f=>{try{localStorage.setItem(FAVKEY,JSON.stringify(f))}catch(e){}};
+// Работы — из админки: включён показ и остаток больше нуля. wall у первого фото — пропорции выреза: [файл, во сколько раз вырез шире одной рамы, пропорция рамы, пропорция выреза].
+const abs=u=>/^\/img\//.test(u)?ADMIN+u:u;
+const artOf=t=>{t=String(t||'').trim().replace(/^(КК|KK)[-\s]*/i,'');return t?'КК-'+t:''};
 async function load(){
-  const r=await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent('Наличие')}`);
-  const t=await r.text(),j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
-  const cols=j.table.cols.map(c=>String(c.label||'').replace(/\*/g,'').trim().toLowerCase());
-  const get=(row,...names)=>{for(const n of names){const i=cols.indexOf(n);if(i>-1&&row.c[i]&&row.c[i].v!=null)return String(row.c[i].f??row.c[i].v).trim()}return''};
-  items=j.table.rows.map(row=>({id:get(row,'id'),name:get(row,'название'),photos:get(row,'url изображения').split(/[\s,]+/).filter(Boolean),
-    mat:get(row,'материал'),desc:get(row,'описание'),size:get(row,'габариты (авто)','размеры в продаже'),cmText:get(row,'размер, см','габарит, см','габариты (авто)'),kzt:+get(row,'цена, ₸').replace(/\D/g,'')||0,rub:+get(row,'цена, ₽').replace(/\D/g,'')||0,oldKzt:+get(row,'старая цена, ₸').replace(/\D/g,'')||0,oldRub:+get(row,'старая цена, ₽').replace(/\D/g,'')||0,reason:get(row,'причина уценки'),defects:get(row,'фото уценки').split(/[\s,]+/).filter(Boolean),stock:get(row,'остаток','в наличии, шт','количество'),
-    show:get(row,'показывать на сайте'),avail:get(row,'в наличии')})).filter(w=>w.id&&w.name&&w.photos.length&&(w.show===''||yes(w.show))&&(w.avail===''||yes(w.avail)));
+  const r=await fetch(ADMIN+'/api/public/nalichie');if(!r.ok)throw new Error(r.status);
+  items=(await r.json()).filter(w=>w.id&&w.name&&(w.files||[]).length).map(w=>{
+    const F=w.files,cut=F[0].cut||'',m=cut&&F[0].wall&&F[0].wall[0]===cut?F[0].wall:null,gab=String(w.gab||'').trim();
+    return {id:w.id,art:artOf(w.art),name:w.name,mat:w.mat,desc:w.desc,cut:!!cut,k:m?m[1]:1,ar:m?m[2]:0,R:m?m[3]:0,
+      photos:[cut,...F.filter(f=>!cut||!/cut-\d+\.jpg$/.test(f.url)).map(f=>f.url)].filter(Boolean).map(abs),
+      gab,size:[w.size,gab?gab+(/см/.test(gab)?'':' см')+' с рамой'+(m&&(m[1]>1.05||Math.abs(m[2]-m[3])>.05)?', каждая':''):''].filter(Boolean).join(', '),
+      kzt:+w.kzt||0,rub:+w.rub||0,oldKzt:+w.oldKzt||0,oldRub:+w.oldRub||0,reason:w.reason,stock:w.stockNote}});
+  items.sort((a,b)=>b.cut-a.cut);
 }
 const ROWS=[6,5];let FILTER='all',kRef=0;
 let mobPrev=null,io=null;
@@ -460,22 +460,24 @@ function render(){
   const list=FILTER==='sale'?items.filter(w=>w.oldKzt||w.oldRub):items;chips();
   const rows=[];let i=0,r=0;
   while(i<list.length){const n=mob?(r%2?3:2):(mid?(r%2?3:4):ROWS[r%2]);rows.push(list.slice(i,i+n));i+=n;r++}
-  wall.innerHTML=rows.map(row=>`<div class="nal-row">${row.map((w,p)=>{
+  const full=mob?2:mid?3:5;wall.innerHTML=rows.map(row=>`<div class="nal-row${row.length<full?' part':''}">${row.map((w,p)=>{
     const off=w.oldKzt?Math.round((1-w.kzt/w.oldKzt)*100):0;
     return `<button class="nal-tile rv" type="button" data-id="${esc(w.id)}" data-cm="${cmOf(w)}" aria-label="${esc(w.name)}" style="transition-delay:${p*.08}s"><span class="pic">${off?`<span class="nal-badge">Уценка −${off}%</span>`:''}<img src="${img(w.photos[0],900)}" alt="${esc(w.name)} — в наличии" loading="lazy"></span></button>`}).join('')}</div>`).join('');
   sizeTiles();reveal(document);
 }
 // Масштаб: ширина работы пропорциональна её настоящей ширине в см. Общий масштаб — по медиане рядов; ряд, который не влезает, уменьшается.
-function cmOf(w){if(w.cm)return w.cm;const m=String(w.cmText||'').match(/(\d+(?:[.,]\d+)?)/);return m?parseFloat(m[1].replace(',','.')):60}
+function cmOf(w){const n=(w.gab.match(/\d+(?:[.,]\d+)?/g)||[]).slice(0,2).map(x=>parseFloat(x.replace(',','.')));
+  if(w.cut&&n.length)return ((w.ar||w.R||.8)<=1?Math.min(...n):Math.max(...n))*w.k;
+  return Math.round(Math.sqrt(5200*(w.R||.8)))} // размер не вписан или вместо выреза обычное фото — условный масштаб
+$('#nalWall').addEventListener('load',e=>{const t=e.target.closest('.nal-tile'),w=t&&items.find(x=>x.id===t.dataset.id);if(!w||w.R||!e.target.naturalWidth)return;w.R=w.ar=e.target.naturalWidth/e.target.naturalHeight;t.dataset.cm=cmOf(w);sizeTiles()},true);
 function sizeTiles(){const wall=$('#nalWall'),rows=[...wall.querySelectorAll('.nal-row')];if(!rows.length)return;
   const W=wall.clientWidth,gap=innerWidth<=900?14:20;
   const fits=rows.map(r=>{const t=[...r.children];return (W-gap*(t.length-1))/t.reduce((a,x)=>a+(+x.dataset.cm),0)}).sort((a,b)=>a-b);
-  let k=fits[Math.floor(fits.length/2)];if(FILTER==='all')kRef=k;else if(kRef)k=kRef;
+  let k=Math.min(fits[Math.floor(fits.length/2)],W/(innerWidth<=900?150:380));if(FILTER==='all')kRef=k;else if(kRef)k=kRef;
   rows.forEach(r=>{const t=[...r.children],kr=Math.min(k,(W-gap*(t.length-1))/t.reduce((a,x)=>a+(+x.dataset.cm),0));
     t.forEach(x=>x.style.setProperty('--pw',Math.floor(kr*(+x.dataset.cm))+'px'))})}
 addEventListener('resize',()=>{if(items.length&&(innerWidth<=900)+'|'+(innerWidth<=1080)!==mobPrev)render();else sizeTiles()});
 reveal(document);
-function favBtn(){const b=$('#npFav');if(b)b.textContent=getFav().map(String).includes(String(cur.id))?'В избранном':'В избранное'}
 function tileHTML(w){return `<button class="nal-tile" type="button" data-id="${esc(w.id)}" aria-label="${esc(w.name)}"><span class="pic"><img src="${img(w.photos[0],600)}" alt="${esc(w.name)}" loading="lazy"></span></button>`}
 const fmt=n=>new Intl.NumberFormat('ru-RU').format(n);
 function cur$(){try{return localStorage.getItem('kk-currency')==='RUB'?'RUB':'KZT'}catch(e){return'KZT'}}
@@ -486,22 +488,22 @@ function open(id,push){
   const k=items.indexOf(cur),sim=[...items.slice(k+1),...items.slice(0,k)].slice(0,4);
   const size=cur.size&&!/запрос/i.test(cur.size)?cur.size:'';
   const P=$('#nalPanel');
-  P.innerHTML=`<div class="np-top"><span>В наличии · КК-${esc(cur.id)}</span><button type="button" data-close aria-label="Закрыть">×</button></div>
+  P.innerHTML=`<div class="np-top"><span>В наличии${cur.art?' · '+esc(cur.art):''}</span><button type="button" data-close aria-label="Закрыть">×</button></div>
   <div class="np-body"><div><div class="np-main"><img id="npMain" src="${img(cur.photos[0],1400)}" alt="${esc(cur.name)}"></div>
     ${cur.photos.length>1?`<div class="np-thumbs">${cur.photos.map((p,i)=>`<button type="button" data-v="${i}" class="${i?'':'on'}"><img src="${img(p,400)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div>
     <div class="np-info"><p class="nal-eyebrow">В&nbsp;наличии · Шоурум в&nbsp;Астане</p><h2 id="nalTitle">${nb(esc(cur.name))}</h2>
-      <div class="np-sub">Артикул КК-${esc(cur.id)}${cur.mat?' · '+esc(cur.mat):''}${size?' · '+esc(size):''}</div>
+      <div class="np-sub">${[cur.art&&'Артикул '+cur.art,cur.mat,size].filter(Boolean).map(esc).join(' · ')}</div>
       ${cur.desc?`<p class="np-lead">${nb(esc(cur.desc))}</p>`:''}
       ${priceHTML(cur)}
       <p class="np-stock">${esc(cur.stock||'Есть в наличии в шоуруме в Астане')}</p>
       ${cur.reason?`<div class="np-why"><p class="nal-eyebrow">Почему уценка</p><p>${nb(esc(cur.reason))}</p>${(cur.defects||[]).length?`<div class="np-def">${cur.defects.map(d=>`<button type="button" data-def="${esc(d)}"><img src="${img(d,400)}" alt="Фото дефекта" loading="lazy"></button>`).join('')}</div>`:''}</div>`:''}
-      <div class="np-acts"><a class="np-btn ink wide" id="npAsk" target="_blank" rel="noopener">Связаться с менеджером</a><button class="np-btn" type="button" id="npFav"></button><button class="np-btn" type="button" id="npShare">Отправить ссылку</button></div>
+      <div class="np-acts"><a class="np-btn ink wide" id="npAsk" target="_blank" rel="noopener">Связаться с менеджером</a><button class="np-btn wide" type="button" id="npShare">Отправить ссылку</button></div>
       <p class="np-note" id="npCopied" hidden>Ссылка скопирована</p>
       <p class="np-note">Работу можно посмотреть вживую в&nbsp;шоуруме в&nbsp;Астане. Пришлите фото стены&nbsp;— подготовим примерку.</p></div></div>
   ${sim.length?`<div class="np-sim"><h3>Ещё в&nbsp;наличии</h3><div class="np-grid">${sim.map(tileHTML).join('')}</div></div>`:''}`;
   const link=`https://kultkartin.com/nalichie/?id=${cur.id}`;
-  $('#npAsk').href=`https://wa.me/${WA}?text=${encodeURIComponent(`Здравствуйте! Интересует работа из наличия «${cur.name}» (КК-${cur.id}). ${link}`)}`;
-  favBtn();P.scrollTop=0;P.classList.add('on');P.setAttribute('aria-hidden','false');$('#nalScrim').classList.add('on');document.body.style.overflow='hidden';
+  $('#npAsk').href=`https://wa.me/${WA}?text=${encodeURIComponent(`Здравствуйте! Интересует работа из наличия «${cur.name}»${cur.art?` (${cur.art})`:''}. ${link}`)}`;
+  P.scrollTop=0;P.classList.add('on');P.setAttribute('aria-hidden','false');$('#nalScrim').classList.add('on');document.body.style.overflow='hidden';
   if(push!==false)history.replaceState(null,'',`${location.pathname}?id=${cur.id}`);
   if(window.ym)try{ym(113787938,'reachGoal','nal_open',{rabota:cur.name})}catch(e){}
 }
@@ -511,7 +513,6 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('.nal-tile');if(t)return open(t.dataset.id);
   const dfx=e.target.closest('[data-def]');if(dfx&&cur){$('#npMain').src=img(dfx.dataset.def,1400);document.querySelectorAll('.np-thumbs button').forEach(b=>b.classList.remove('on'));return}
   const v=e.target.closest('[data-v]');if(v&&cur){$('#npMain').src=img(cur.photos[+v.dataset.v],1400);document.querySelectorAll('.np-thumbs button').forEach(b=>b.classList.toggle('on',b===v));return}
-  if(e.target.id==='npFav'&&cur){let f=getFav().map(String);const id=String(cur.id);f=f.includes(id)?f.filter(x=>x!==id):[...f,id];setFav(f.map(x=>isNaN(x)?x:Number(x)));favBtn();document.querySelectorAll('.favorites-badge').forEach(b=>b.textContent=f.length)}
   if(e.target.id==='npShare'&&cur){const url=`https://kultkartin.com/nalichie/?id=${cur.id}`,title=`${cur.name} — в наличии, Культкартин`;
     if(navigator.share)navigator.share({title,url}).catch(()=>{});else navigator.clipboard?.writeText(url).then(()=>{$('#npCopied').hidden=false}).catch(()=>{})}
 });
@@ -521,7 +522,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nalPanel').clas
 (()=>{const c=document.querySelector('.nal .idea-cta'),im=c&&c.querySelector('img');if(!im||matchMedia('(prefers-reduced-motion:reduce)').matches)return;let q=false;
   const f=()=>{q=false;const r=c.getBoundingClientRect(),v=innerHeight;if(r.bottom<0||r.top>v)return;const p=Math.max(-1,Math.min(1,(r.top+r.height/2-v/2)/((v+r.height)/2)));im.style.transform=`translate3d(0,${(-p*r.height*.115).toFixed(1)}px,0)`};
   const go=()=>{if(!q){q=true;requestAnimationFrame(f)}};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);f()})();
-(USE_DEMO?Promise.resolve(items=DEMO):load()).then(render).catch(()=>{items=[];render()}).then(()=>{const id=new URLSearchParams(location.search).get('id');if(id)open(id,false)});
+load().then(render).catch(()=>{items=[];render()}).then(()=>{const id=new URLSearchParams(location.search).get('id');if(id)open(id,false)});
 })();
 </script>
 
