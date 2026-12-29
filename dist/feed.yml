@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-21T12:36">
+<yml_catalog date="2026-12-29T16:41">
 <shop>
 <name>КУЛЬТКАРТИН</name>
 <company>Студия декора «Культкартин»</company>
@@ -604,7 +604,7 @@
 <offer id="60-S" group_id="60" available="true">
 <name>Орхидея. Чёрно-белая гравюра I — картина в раме с паспарту, размер S, 26,5 × 33 см</name>
 <url>https://kultkartin.com/kartiny/60.html</url>
-<price>11000</price>
+<price>12000</price>
 <currencyId>RUR</currencyId>
 <categoryId>3</categoryId>
 <picture>https://lh3.googleusercontent.com/d/1Dlaw0eI-4t3Fk-7EnT-_NYmZ803ILktK=w1200-rj</picture>
@@ -616,7 +616,7 @@
 <offer id="61-S" group_id="61" available="true">
 <name>Орхидея. Чёрно-белая гравюра II — картина в раме с паспарту, размер S, 26,5 × 33 см</name>
 <url>https://kultkartin.com/kartiny/61.html</url>
-<price>11000</price>
+<price>12000</price>
 <currencyId>RUR</currencyId>
 <categoryId>3</categoryId>
 <picture>https://lh3.googleusercontent.com/d/1Lk5g4vYcF-T7QNuMbxZ4R8-VwMFeXvi7=w1200-rj</picture>
@@ -940,7 +940,7 @@
 <offer id="95-J" group_id="95" available="true">
 <name>Орхидея на белом I — картина в раме с паспарту, размер J, 34 × 34 см</name>
 <url>https://kultkartin.com/kartiny/95.html</url>
-<price>14000</price>
+<price>12000</price>
 <currencyId>RUR</currencyId>
 <categoryId>3</categoryId>
 <picture>https://lh3.googleusercontent.com/d/19EuZaDbaUl_x7W91xvUx3nHhTdsbDDL2=w1200-rj</picture>
@@ -952,7 +952,7 @@
 <offer id="96-J" group_id="96" available="true">
 <name>Орхидея на белом II — картина в раме с паспарту, размер J, 34 × 34 см</name>
 <url>https://kultkartin.com/kartiny/96.html</url>
-<price>14000</price>
+<price>12000</price>
 <currencyId>RUR</currencyId>
 <categoryId>3</categoryId>
 <picture>https://lh3.googleusercontent.com/d/1PU_3V7Hpij0FQMJ48jbWzEZXrPJ-Igsd=w1200-rj</picture>
@@ -964,7 +964,7 @@
 <offer id="97-J" group_id="97" available="true">
 <name>Орхидея на белом III — картина в раме с паспарту, размер J, 34 × 34 см</name>
 <url>https://kultkartin.com/kartiny/97.html</url>
-<price>14000</price>
+<price>12000</price>
 <currencyId>RUR</currencyId>
 <categoryId>3</categoryId>
 <picture>https://lh3.googleusercontent.com/d/1-wSDm1CUkuyaCYbLtY9hFXPjNJPvFHI8=w1200-rj</picture>
@@ -976,7 +976,7 @@
 <offer id="98-J" group_id="98" available="true">
 <name>Орхидея на белом IV — картина в раме с паспарту, размер J, 34 × 34 см</name>
 <url>https://kultkartin.com/kartiny/98.html</url>
-<price>14000</price>
+<price>12000</price>
 <currencyId>RUR</currencyId>
 <categoryId>3</categoryId>
 <picture>https://lh3.googleusercontent.com/d/1J24V-V2La-XTH4py9sV0hblYUGE1mJQR=w1200-rj</picture>
